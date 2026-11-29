@@ -54,3 +54,13 @@ checkpoints/
 config/*.json
 !config/*.example.json
 !config/*.sample.json
+
+# Exclude training state and caches while keeping the Week 7 LoRA adapter.
+AI_Training_Week7/**/checkpoint*/
+AI_Training_Week7/**/optimizer.pt
+AI_Training_Week7/**/scheduler.pt
+AI_Training_Week7/**/.cache/
+AI_Training_Week7/**/.ipynb_checkpoints/
+!AI_Training_Week7/models/
+!AI_Training_Week7/models/DACN-SLM-1.5B-v1-adapter/
+!AI_Training_Week7/models/DACN-SLM-1.5B-v1-adapter/adapter_model.safetensors
