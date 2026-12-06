@@ -1,0 +1,9 @@
+﻿{
+    "AMServiceEnabled":  true,
+    "AntivirusEnabled":  true,
+    "AntispywareEnabled":  true,
+    "RealTimeProtectionEnabled":  true,
+    "BehaviorMonitorEnabled":  true,
+    "IoavProtectionEnabled":  true,
+    "IsTamperProtected":  false
+}

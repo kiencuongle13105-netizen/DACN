@@ -1,0 +1,73 @@
+timestamp,detections,path,count,Event.System.Provider,Event ID,Record ID,Computer,Event Data
+2026-12-05T04:17:40.961744600+00:00,Non Interactive PowerShell Process Spawned,.\evaluation\atomic_red_team\benchmark\atomic_v31_sysmon.evtx,1,Microsoft-Windows-Sysmon,1,9217286,DESKTOP-3INICEC,"Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+RuleName: '-'
+Description: Windows PowerShell
+OriginalFileName: PowerShell.EXE
+TerminalSessionId: 1
+ParentCommandLine: '""C:\Program Files\Python312\python.exe"" .\benchmark_atomic.py'
+Product: Microsoft® Windows® Operating System
+Company: Microsoft Corporation
+ParentProcessId: 3696
+ParentUser: DESKTOP-3INICEC\kien cuong
+LogonGuid: '{a7e580a8-03e6-6b13-90c9-020000000000}'
+Hashes: MD5=2E5A8590CF6848968FC23DE3FA1E25F1,SHA256=9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3,IMPHASH=3D08F4848535206D772DE145804FF4B6
+ParentProcessGuid: '{a7e580a8-9064-6b13-2207-000000001100}'
+ProcessId: 1988
+CurrentDirectory: C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\
+ProcessGuid: '{a7e580a8-9064-6b13-2307-000000001100}'
+CommandLine: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command Get-Process
+FileVersion: 10.0.19041.3996 (WinBuild.160101.0800)
+User: DESKTOP-3INICEC\kien cuong
+LogonId: '0x2c990'
+IntegrityLevel: High
+ParentImage: C:\Program Files\Python312\python.exe
+UtcTime: 2026-12-05 04:17:40.951
+"
+2026-12-05T04:18:09.902607400+00:00,Non Interactive PowerShell Process Spawned,.\evaluation\atomic_red_team\benchmark\atomic_v31_sysmon.evtx,1,Microsoft-Windows-Sysmon,1,9217335,DESKTOP-3INICEC,"Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+RuleName: '-'
+Description: Windows PowerShell
+OriginalFileName: PowerShell.EXE
+TerminalSessionId: 1
+ParentCommandLine: '""C:\Program Files\Python312\python.exe"" .\benchmark_atomic.py'
+Product: Microsoft® Windows® Operating System
+Company: Microsoft Corporation
+ParentProcessId: 3696
+ParentUser: DESKTOP-3INICEC\kien cuong
+LogonGuid: '{a7e580a8-03e6-6b13-90c9-020000000000}'
+Hashes: MD5=2E5A8590CF6848968FC23DE3FA1E25F1,SHA256=9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3,IMPHASH=3D08F4848535206D772DE145804FF4B6
+ParentProcessGuid: '{a7e580a8-9064-6b13-2207-000000001100}'
+ProcessId: 4844
+CurrentDirectory: C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\
+ProcessGuid: '{a7e580a8-9081-6b13-2407-000000001100}'
+CommandLine: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command Get-Date
+FileVersion: 10.0.19041.3996 (WinBuild.160101.0800)
+User: DESKTOP-3INICEC\kien cuong
+LogonId: '0x2c990'
+IntegrityLevel: High
+ParentImage: C:\Program Files\Python312\python.exe
+UtcTime: 2026-12-05 04:18:09.891
+"
+2026-12-05T04:18:43.327714600+00:00,Non Interactive PowerShell Process Spawned,.\evaluation\atomic_red_team\benchmark\atomic_v31_sysmon.evtx,1,Microsoft-Windows-Sysmon,1,9217354,DESKTOP-3INICEC,"Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+RuleName: '-'
+Description: Windows PowerShell
+OriginalFileName: PowerShell.EXE
+TerminalSessionId: 1
+ParentCommandLine: '""C:\Program Files\Python312\python.exe"" .\benchmark_atomic.py'
+Product: Microsoft® Windows® Operating System
+Company: Microsoft Corporation
+ParentProcessId: 3696
+ParentUser: DESKTOP-3INICEC\kien cuong
+LogonGuid: '{a7e580a8-03e6-6b13-90c9-020000000000}'
+Hashes: MD5=2E5A8590CF6848968FC23DE3FA1E25F1,SHA256=9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3,IMPHASH=3D08F4848535206D772DE145804FF4B6
+ParentProcessGuid: '{a7e580a8-9064-6b13-2207-000000001100}'
+ProcessId: 3556
+CurrentDirectory: C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\
+ProcessGuid: '{a7e580a8-90a3-6b13-2607-000000001100}'
+CommandLine: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command ""Get-PSDrive -PSProvider FileSystem""
+FileVersion: 10.0.19041.3996 (WinBuild.160101.0800)
+User: DESKTOP-3INICEC\kien cuong
+LogonId: '0x2c990'
+IntegrityLevel: High
+ParentImage: C:\Program Files\Python312\python.exe
+UtcTime: 2026-12-05 04:18:43.316
+"

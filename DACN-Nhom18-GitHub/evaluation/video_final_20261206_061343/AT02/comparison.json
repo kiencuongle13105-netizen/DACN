@@ -1,0 +1,21 @@
+﻿{
+    "CaseId":  "AT02",
+    "Technique":  "T1124",
+    "TestName":  "Get-Date",
+    "GroundTruth":  "BENIGN_CONTROLLED_DISCOVERY",
+    "ExecutionStatus":  "SUCCESS",
+    "AtomicPid":  "2456",
+    "AtomicExitCode":  "0",
+    "EDRStatus":  "MATCHED",
+    "RecordId":  "9225333",
+    "InitialClassification":  "BENIGN",
+    "FinalClassification":  "MALICIOUS",
+    "EDRReviewRequired":  true,
+    "EDRLatencyMs":  20672.0,
+    "EDRAction":  "NONE",
+    "DefenderLogStatus":  "NO_MATCHING_EVENTS",
+    "Defender1116Count":  0,
+    "Defender1117Count":  0,
+    "DefenderAttribution":  "NOT_ESTABLISHED",
+    "Error":  null
+}

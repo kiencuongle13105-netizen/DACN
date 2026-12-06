@@ -1,0 +1,1253 @@
+[
+  {
+    "fingerprint": "bfe052cd5d274bef1109ce1affcc5e9f1825b23e40ab59150604eacabc6ee27a",
+    "source": "wasp_process_snapshots",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "UNKNOWN",
+    "single_stage_latency_ms": 10672.0,
+    "react_total_latency_ms": 37407.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      },
+      {
+        "tool": "memory",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "working_set_bytes": 12013568,
+            "private_bytes": 6901760,
+            "virtual_size_bytes": 2199102054400,
+            "thread_count": 5,
+            "thread_count_delta": 0,
+            "executable_region_count": 43,
+            "writable_executable_region_count": 1,
+            "private_executable_region_count": 2,
+            "rwx_region_count": 1,
+            "executable_private_bytes": 3887104,
+            "writable_executable_bytes": 2367488,
+            "thread_context_private_exec_count__missing": true,
+            "thread_start_private_exec_count": 0,
+            "suspended_thread_count__missing": true,
+            "unsigned_image_mapping_count": 0,
+            "etw_create_remote_thread_count": 0,
+            "etw_nt_create_thread_ex_count": 0,
+            "etw_nt_queue_apc_thread_count": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "42bcd907ed3c953beef6efeb89835b996b0a6ad85da6bc1f9014a2baaa701fd4",
+    "source": "wasp_process_snapshots",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "UNKNOWN",
+    "single_stage_latency_ms": 7906.0,
+    "react_total_latency_ms": 34156.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      },
+      {
+        "tool": "memory",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "working_set_bytes": 5988352,
+            "private_bytes": 1265664,
+            "virtual_size_bytes": 2203382910976,
+            "thread_count": 4,
+            "thread_count_delta": 0,
+            "executable_region_count": 21,
+            "writable_executable_region_count": 0,
+            "private_executable_region_count": 0,
+            "rwx_region_count": 0,
+            "executable_private_bytes": 0,
+            "writable_executable_bytes": 0,
+            "thread_context_private_exec_count": 0,
+            "thread_start_private_exec_count": 0,
+            "suspended_thread_count__missing": true,
+            "unsigned_image_mapping_count__missing": true,
+            "etw_create_remote_thread_count__missing": true,
+            "etw_nt_create_thread_ex_count__missing": true,
+            "etw_nt_queue_apc_thread_count__missing": true
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "aeafc8e7bf43ed15131c84e189753965563852f64dd5ae51487be3b445b5e53f",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 4454.0,
+    "react_total_latency_ms": 22641.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "vbc.exe",
+            "parent_process": "cmd.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]\\cmd.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\cache_read.tmp"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "e2e46ea7ff466784f00b045a33e13b27797e801be755f2dcc9b037a59c1115dd",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3172.0,
+    "react_total_latency_ms": 19000.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "dsregcmd.exe",
+            "parent_process": "powershell.exe",
+            "parent_command_line": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File C:\\[REDACTED_ACCOUNT]\\inventory.ps1"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "045b7f03ffa8ee929206c962197815f719b8442ee89a989a9eb881a5fc1b9cc4",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3672.0,
+    "react_total_latency_ms": 19625.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "AgentExecutor.exe",
+            "parent_process": "cmd.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]\\cmd.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\cache_read.tmp"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "562d98e109c2477c58058c1ba3d5ef609468d79d4f9fd8bd21cd94547c132f4d",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3859.0,
+    "react_total_latency_ms": 21031.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Remote.exe",
+            "parent_process": "powershell.exe",
+            "parent_command_line": "powershell.exe -NoProfile -Command \"Get-ScheduledTask | Select-Object -First 5\""
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "19a38c848618bc095d50887523a203cf374846bffe348983ccd55dd825ad39bd",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3188.0,
+    "react_total_latency_ms": 18891.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Findstr.exe",
+            "parent_process": "wscript.exe",
+            "parent_command_line": "wscript.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\cache_read.tmp"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "26e94342577b7abb7186b8804d7a5c7a3ab948eb5c6e148394477ebbdb8ce9b3",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3094.0,
+    "react_total_latency_ms": 18469.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Register-cimprovider.exe",
+            "parent_process": "explorer.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "bcbf4af565f3cee306de30dbf6f08ccc05eb51ec7101943a09b3b9063f4916d6",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3812.0,
+    "react_total_latency_ms": 21219.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Appvlp.exe",
+            "parent_process": "powershell.exe",
+            "parent_command_line": "powershell.exe -NoProfile -Command \"Get-ScheduledTask | Select-Object -First 5\""
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "f5fc185596cae9902305d6b940a00b0f68e901ad0331e3a02050870e816ffeac",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "SUSPICIOUS",
+    "react_final": "SUSPICIOUS",
+    "single_stage_latency_ms": 3313.0,
+    "react_total_latency_ms": 19641.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Squirrel.exe",
+            "parent_process": "powershell.exe",
+            "parent_command_line": "powershell.exe -NoProfile -Command \"Get-ScheduledTask | Select-Object -First 5\""
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "9de5c5cb163c38fa15875057750aff2505e3b0e8368af3e3777e8e8d96852fa3",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 2688.0,
+    "react_total_latency_ms": 15547.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Regedit.exe",
+            "parent_process": "excel.exe",
+            "parent_command_line": "excel.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "837ae21ff2f1f2134a56501a7e0a988be5883df11271488f8a6db031333f04f2",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3734.0,
+    "react_total_latency_ms": 17859.0,
+    "trace": [
+      {
+        "tool": "memory",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      },
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Excel.exe",
+            "parent_process": "explorer.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "d5fc3141e7d371178265a15cdf6ab9dc1fe54696fdf6d4fa245a8948e700f460",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3328.0,
+    "react_total_latency_ms": 18781.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Stordiag.exe",
+            "parent_process": "wscript.exe",
+            "parent_command_line": "wscript.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\cache_read.tmp"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "de919a16ce8d9fe340c2160231c880aa7ed24152fc5f65489c656e404c57f43e",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3609.0,
+    "react_total_latency_ms": 22719.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "odbcad32.exe",
+            "parent_process": "svchost.exe",
+            "parent_command_line": "svchost.exe -k netsvcs -p"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\cache_read.tmp"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "bf031a55cc51abc82f11028e5112a4cb785ae42c16d7f8e7e2757a64f2235893",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "UNKNOWN",
+    "single_stage_latency_ms": 3063.0,
+    "react_total_latency_ms": 18781.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Pktmon.exe",
+            "parent_process": "services.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]\\services.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "c9ae081eee19e9694b9e140a069deb8f5db30d675ea68a007d5737cf247520c9",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 4484.0,
+    "react_total_latency_ms": 22172.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "vsls-agent.exe",
+            "parent_process": "taskeng.exe",
+            "parent_command_line": "taskeng.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "bb462584ee4e0f98dd4a24c4a6ed321b881b837e64bdd2530cd2a2b31ac217a2",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3546.0,
+    "react_total_latency_ms": 19078.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "AppCert.exe",
+            "parent_process": "winword.exe",
+            "parent_command_line": "winword.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "c53b7f814d4e909fd6910db0e4330c16450287f7989545c4462ebccbd0d35085",
+    "source": "winlolbin_gt",
+    "truth": "BENIGN",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 4343.0,
+    "react_total_latency_ms": 21812.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Fsi.exe",
+            "parent_process": "services.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]\\services.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "06dfbcbb35a8cbc4ba4a4529f92cf4e9fdf3f2075e6b2f84d53abd97140b2dae",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 4157.0,
+    "react_total_latency_ms": 21750.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "cmd.exe",
+            "parent_process": "winword.exe",
+            "parent_command_line": "winword.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\98eb41.tmp",
+            "registry_key": "[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "3ec468f7316b169f8f91e30d99c3f2b8795c66a7f7157c02cb2b243ff66806cc",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 4563.0,
+    "react_total_latency_ms": 23406.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "powershell.exe",
+            "parent_process": "wscript.exe",
+            "parent_command_line": "wscript.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\e2e94b.tmp",
+            "registry_key": "[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "7d362406c49813d0668dc4870b4644d14498e90a74c56e2e8b97af7c9091113a",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3219.0,
+    "react_total_latency_ms": 21500.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "powershell.exe",
+            "parent_process": "wscript.exe",
+            "parent_command_line": "wscript.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\c09c5d.tmp",
+            "registry_key": "[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\RunMRU"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "8540d397e6d8a6d5f0be6a39fa781852ddf3d84ed8ab5e0e0ab4e8e523e1069a",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3406.0,
+    "react_total_latency_ms": 18500.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "notepad.exe",
+            "parent_process": "explorer.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "ac0a11a616c74d668e91ac3a82944f91c7c64724ffcf865bf3e201cb699bb3ce",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 4625.0,
+    "react_total_latency_ms": 23922.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "powershell.exe",
+            "parent_process": "explorer.exe",
+            "parent_command_line": "\"C:\\[REDACTED_ACCOUNT]\\explorer.exe\""
+          }
+        }
+      },
+      {
+        "tool": "network",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "network_connection": "true",
+            "destination": "https://transfer.contoso.lab/d/c6d9f4cf/5986.dll"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "8a186771af404f21db4f4c305f31de603f420db16f4b3355993b0f4cc823aa7b",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3687.0,
+    "react_total_latency_ms": 19984.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "dnscmd.exe",
+            "parent_process": "services.exe",
+            "parent_command_line": "C:\\[REDACTED_ACCOUNT]\\services.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "a0c10abdd5f0e36bcc30c50b9fc5e558d14ef3feb45bc1795a108621e5a971a6",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3031.0,
+    "react_total_latency_ms": 16453.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Tracker.exe",
+            "parent_process": "excel.exe",
+            "parent_command_line": "excel.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "575c5db057165dd4836714a48f6306bdc24e964e3c306ee4920f7c4b7773497d",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 2906.0,
+    "react_total_latency_ms": 18625.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "JuicyPotato.exe",
+            "parent_process": "excel.exe",
+            "parent_command_line": "excel.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "22555ae65221f556eed25c55799c7aa6fa447276f934ca04c120af4d4abc3089",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3968.0,
+    "react_total_latency_ms": 21047.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "ConfigSecurityPolicy.exe",
+            "parent_process": "wscript.exe",
+            "parent_command_line": "wscript.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "4335f6a2b3a951dd42920f7a4dc70122ec78d914136ac35e0967806b8b2e902d",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 5250.0,
+    "react_total_latency_ms": 24187.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "CertReq.exe",
+            "parent_process": "svchost.exe",
+            "parent_command_line": "svchost.exe -k netsvcs -p"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "584f7b86408591e69252dd9f27d5bbe530b4c9e641c27c9788e75ebc661f0c19",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 2797.0,
+    "react_total_latency_ms": 17562.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "fltMC.exe",
+            "parent_process": "wscript.exe",
+            "parent_command_line": "wscript.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "c05ff88b9ace3a1250cd9a221d43c840994014411c2c34369de933f64414a28d",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 6297.0,
+    "react_total_latency_ms": 29547.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "cmd.exe",
+            "parent_process": "powershell.exe",
+            "parent_command_line": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\[USER]\\stage.ps1"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]",
+            "registry_key": "[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\RunMRU"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "2eac7c42d2cffd6b08940af4260604c7e21f1345745a820586cf2a850aaadd87",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 4813.0,
+    "react_total_latency_ms": 23297.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "powershell.exe",
+            "parent_process": "winword.exe",
+            "parent_command_line": "winword.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "file_write_path": "C:\\Users\\[USER]\\4dd6a0.tmp",
+            "registry_key": "[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\RunMRU"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "ccbeb4d12dd3e312ee819f495b25cd0bd8f610a0795684ff8783795e9590bce5",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3547.0,
+    "react_total_latency_ms": 19765.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "telnet.exe",
+            "parent_process": "powershell.exe",
+            "parent_command_line": "powershell.exe -NoP -W Hidden -Command \"IEX (Get-Content .\\cfg.txt -Raw)\""
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "6c628dc798c4e6d55bc626f6529ba1e721dad9782409097f08cf600ea944fd90",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3656.0,
+    "react_total_latency_ms": 18109.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Presentationhost.exe",
+            "parent_process": "explorer.exe",
+            "parent_command_line": "\"C:\\[REDACTED_ACCOUNT]\\explorer.exe\""
+          }
+        }
+      },
+      {
+        "tool": "network",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "network_connection": "true",
+            "destination": "http://example.invalid/telemetry/44d3baf800"
+          }
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  },
+  {
+    "fingerprint": "cdf6c392dd890946fa459a380a9869d5358fa8507a192ec75c421ec359a83995",
+    "source": "winlolbin_gt",
+    "truth": "MALICIOUS",
+    "single_stage": "MALICIOUS",
+    "react_final": "MALICIOUS",
+    "single_stage_latency_ms": 3000.0,
+    "react_total_latency_ms": 17765.0,
+    "trace": [
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "RECORDED_DATA",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {
+            "process_name": "Sherlock.ps1",
+            "parent_process": "winword.exe",
+            "parent_command_line": "winword.exe"
+          }
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "status": "UNAVAILABLE",
+          "source": "OFFLINE_DATASET_REPLAY",
+          "independent_verification": false,
+          "data": {}
+        }
+      }
+    ],
+    "error": null,
+    "executed_action": "NONE"
+  }
+]

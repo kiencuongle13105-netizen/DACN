@@ -1,0 +1,13 @@
+﻿{
+    "Execution Time (UTC)":  "2026-12-05T23:32:23Z",
+    "Execution Time (Local)":  "2026-12-06T06:32:23Z",
+    "Technique":  "T1124",
+    "Test Number":  "2",
+    "Test Name":  "System Time Discovery - PowerShell",
+    "Hostname":  "DESKTOP-3INICEC",
+    "IP Address":  "192.168.76.128",
+    "Username":  "desktop-3inicec\\kien cuong",
+    "GUID":  "1d5711d6-655c-4a47-ae9c-6503c74fa877",
+    "ProcessId":  "472",
+    "ExitCode":  "0"
+}

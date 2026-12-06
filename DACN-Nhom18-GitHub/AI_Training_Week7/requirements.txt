@@ -1,0 +1,15 @@
+# Local telemetry preparation and offline GGUF inference.
+# Keep the CUDA-specific PyTorch build selected for the actual machine/runtime.
+python-evtx==0.8.1
+psutil==6.1.0
+llama-cpp-python==0.3.8
+
+# Colab QLoRA, HF baseline evaluation, and model serialization.
+# Keep Colab's CUDA-enabled PyTorch build; JSONL is handled by the standard library.
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+
+# Linux CUDA-only dependency used by the Colab QLoRA notebook. Not installed on Windows.
+bitsandbytes==0.50.2; platform_system == "Linux"

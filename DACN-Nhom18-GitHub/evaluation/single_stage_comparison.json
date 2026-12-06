@@ -1,0 +1,116 @@
+{
+  "dataset": "Controlled benign samples",
+  "simulation_only": true,
+  "results": [
+    {
+      "system": "FAST_RULE_ONLY",
+      "case_id": "B001",
+      "ground_truth": "BENIGN",
+      "classification": "NO_ALERT",
+      "detected": false,
+      "latency_ms": 0.0,
+      "status": "COMPLETED"
+    },
+    {
+      "system": "SLM_ONLY",
+      "case_id": "B001",
+      "ground_truth": "BENIGN",
+      "classification": "BENIGN",
+      "detected": false,
+      "latency_ms": 36922.0,
+      "status": "COMPLETED",
+      "reasoning": "The published source labels this as a benign trusted-binary observation; command-line activity is present, but command text is not repeated in the target response. Tool identity alone is not evidence of compromise."
+    },
+    {
+      "system": "FAST_RULE_ONLY",
+      "case_id": "B002",
+      "ground_truth": "BENIGN",
+      "classification": "NO_ALERT",
+      "detected": false,
+      "latency_ms": 0.0,
+      "status": "COMPLETED"
+    },
+    {
+      "system": "SLM_ONLY",
+      "case_id": "B002",
+      "ground_truth": "BENIGN",
+      "classification": "BENIGN",
+      "detected": false,
+      "latency_ms": 25141.0,
+      "status": "COMPLETED",
+      "reasoning": "The published source marks this as a benign trusted-binary baseline observation; command execution is not implied."
+    },
+    {
+      "system": "FAST_RULE_ONLY",
+      "case_id": "B003",
+      "ground_truth": "BENIGN",
+      "classification": "NO_ALERT",
+      "detected": false,
+      "latency_ms": 0.0,
+      "status": "COMPLETED"
+    },
+    {
+      "system": "SLM_ONLY",
+      "case_id": "B003",
+      "ground_truth": "BENIGN",
+      "classification": "BENIGN",
+      "detected": false,
+      "latency_ms": 33891.0,
+      "status": "COMPLETED",
+      "reasoning": "The published source marks this as a benign trusted-binary baseline observation."
+    },
+    {
+      "system": "DACN_REACT_V2",
+      "case_id": "B001",
+      "ground_truth": "BENIGN",
+      "classification": "BENIGN",
+      "detected": false,
+      "latency_ms": 61000.0,
+      "status": "COMPLETED"
+    },
+    {
+      "system": "DACN_REACT_V2",
+      "case_id": "B002",
+      "ground_truth": "BENIGN",
+      "classification": "BENIGN",
+      "detected": false,
+      "latency_ms": 63719.0,
+      "status": "COMPLETED"
+    },
+    {
+      "system": "DACN_REACT_V2",
+      "case_id": "B003",
+      "ground_truth": "BENIGN",
+      "classification": "BENIGN",
+      "detected": false,
+      "latency_ms": 64469.0,
+      "status": "COMPLETED"
+    }
+  ],
+  "summary": {
+    "DACN_REACT_V2": {
+      "total": 3,
+      "completed": 3,
+      "errors": 0,
+      "false_positives": 0,
+      "fpr_completed_percent": 0.0,
+      "mean_latency_ms": 63062.667
+    },
+    "FAST_RULE_ONLY": {
+      "total": 3,
+      "completed": 3,
+      "errors": 0,
+      "false_positives": 0,
+      "fpr_completed_percent": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "SLM_ONLY": {
+      "total": 3,
+      "completed": 3,
+      "errors": 0,
+      "false_positives": 0,
+      "fpr_completed_percent": 0.0,
+      "mean_latency_ms": 31984.667
+    }
+  }
+}

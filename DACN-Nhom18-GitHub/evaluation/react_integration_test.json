@@ -1,0 +1,52 @@
+{
+  "simulation": true,
+  "mocked_observations": true,
+  "model": "DACN-SLM-1.5B-v1",
+  "tool_calls": [
+    "event_correlation",
+    "memory",
+    "process_tree"
+  ],
+  "verdict": {
+    "is_threat": true,
+    "severity": "CRITICAL",
+    "action": "INVESTIGATE",
+    "mitre_technique": "['T1055']",
+    "reasoning": "The published source labels this as a malicious telemetry record; however, it may contain unintentionally injected controlled strings.",
+    "classification": "MALICIOUS",
+    "react_trace": [
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "events": [],
+          "script_blocks": []
+        }
+      },
+      {
+        "tool": "memory",
+        "observation": {
+          "status": "ok",
+          "rss": 24000000,
+          "note": "Synthetic memory metadata only"
+        }
+      },
+      {
+        "tool": "process_tree",
+        "observation": {
+          "status": "ok",
+          "parent": {
+            "name": "explorer.exe"
+          },
+          "target": {
+            "name": "powershell.exe"
+          },
+          "children": []
+        }
+      }
+    ],
+    "trained_recommendations": [
+      "ALERT_SOC_ANALYST"
+    ]
+  },
+  "latency_ms": 60766.0
+}

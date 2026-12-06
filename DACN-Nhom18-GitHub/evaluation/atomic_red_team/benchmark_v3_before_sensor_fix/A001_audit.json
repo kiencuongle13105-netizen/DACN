@@ -1,0 +1,62 @@
+{
+  "utc": "2026-12-05T03:02:59.457579+00:00",
+  "record_id": "7125833",
+  "event_time_utc": "2026-12-05T03:01:53.8139889Z",
+  "pid": 1456,
+  "audit_phase": "SLM",
+  "process_guid": "{a7e580a8-7ea1-6b13-da05-000000001100}",
+  "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "ai_is_threat": false,
+  "classification": "MALICIOUS",
+  "initial_classification": "MALICIOUS",
+  "policy_status": "REVIEW_REQUIRED",
+  "model_version": "V3_SCALE_025",
+  "planner_errors": [],
+  "react_trace": [
+    {
+      "tool": "network",
+      "observation": {
+        "status": "unavailable",
+        "reason": "PROCESS_ERROR_NoSuchProcess"
+      }
+    },
+    {
+      "tool": "event_correlation",
+      "observation": {
+        "events": [],
+        "script_blocks": []
+      }
+    }
+  ],
+  "trained_recommendations": [
+    "REQUEST_POLICY_REVIEW"
+  ],
+  "ai_action": "INVESTIGATE",
+  "severity": "MEDIUM",
+  "mitre_technique": "N/A",
+  "reasoning": "Model label is advisory; no independently verified malicious verdict. Review actual observations in react_trace.",
+  "executed_action": "NONE",
+  "response_reason": "SIMULATION_ONLY",
+  "slm_policy_approved": false,
+  "response_mode": "SIMULATION_ONLY",
+  "evidence_ids": [],
+  "rule_id": "",
+  "time_to_hold_ms": null,
+  "hold_attempt_utc": null,
+  "hold_attempt_delay_ms": null,
+  "sensor_received_utc": "2026-12-05T03:02:29.641070+00:00",
+  "sensor_delivery_source": "query",
+  "event_acquired_utc": "2026-12-05T03:02:29.609678+00:00",
+  "subscription_signal_utc": null,
+  "query_started_utc": "2026-12-05T03:02:10.282563+00:00",
+  "hold_utc": null,
+  "exited_before_hold": null,
+  "kill_verified": false,
+  "slm_latency_ms": 29812.0,
+  "fast_rule_matched": false,
+  "local_fast_rule_id": "",
+  "containment_status_at_analysis": "NOT_HELD",
+  "sysmon_corrob_count": 0,
+  "powershell_4104_count": 0,
+  "evidence_fingerprint": "19451d6e8dd345519302b9b8"
+}

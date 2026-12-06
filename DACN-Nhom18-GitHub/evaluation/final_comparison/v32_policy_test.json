@@ -1,0 +1,39 @@
+{
+  "experiment": "V32_RESPONSE_POLICY_TEST",
+  "synthetic_verdicts": true,
+  "real_containment": false,
+  "tests": 5,
+  "passed": 5,
+  "results": [
+    {
+      "test": "P01_BENIGN",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "test": "P02_FALSE_POSITIVE",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "test": "P03_UNKNOWN",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "test": "P04_MISSING_ACTION",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "test": "P05_EMPTY_VERDICT",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ]
+}

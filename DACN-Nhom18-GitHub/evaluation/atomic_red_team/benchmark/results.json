@@ -1,0 +1,152 @@
+[
+  {
+    "case_id": "A001",
+    "technique": "T1057",
+    "guid": "3b3809b6-a54b-4f5b-8aff-cb51f2e97b34",
+    "command": "Get-Process",
+    "label": "BENIGN",
+    "started_utc": "2026-12-05T04:17:40.936105+00:00",
+    "record_id": "9217286",
+    "process_guid": "{a7e580a8-9064-6b13-2307-000000001100}",
+    "execution_status": "SUCCESS",
+    "audit_status": "MATCHED",
+    "classification": "MALICIOUS",
+    "initial_classification": "MALICIOUS",
+    "policy_status": "REVIEW_REQUIRED",
+    "fast_rule_matched": false,
+    "slm_latency_ms": 21141.0,
+    "executed_action": "NONE",
+    "defender_detected": "NOT_MEASURED",
+    "sigma_detected": "NOT_MEASURED",
+    "containment_verified": "NOT_APPLICABLE",
+    "pid": 1988,
+    "exit_code": 0,
+    "process_wait_finished_utc": "2026-12-05T04:17:41.590902+00:00",
+    "react_trace": [
+      {
+        "tool": "network",
+        "observation": {
+          "status": "unavailable",
+          "reason": "PROCESS_ERROR_NoSuchProcess"
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "events": [
+            {
+              "event_id": 11,
+              "record_id": "9217287",
+              "time_utc": "2026-12-05T04:17:41.0181837Z",
+              "target": "C:\\Users\\[USER] [REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\__PSScriptPolicyTest_0wya3xd0.qyr.ps1",
+              "correlation": "SAME_SYSMON_PROCESSGUID"
+            }
+          ],
+          "script_blocks": []
+        }
+      }
+    ],
+    "finished_utc": "2026-12-05T04:18:06.838516+00:00",
+    "runner_elapsed_seconds": 25.906
+  },
+  {
+    "case_id": "A005",
+    "technique": "T1124",
+    "guid": "1d5711d6-655c-4a47-ae9c-6503c74fa877",
+    "command": "Get-Date",
+    "label": "BENIGN",
+    "started_utc": "2026-12-05T04:18:09.878810+00:00",
+    "record_id": "9217335",
+    "process_guid": "{a7e580a8-9081-6b13-2407-000000001100}",
+    "execution_status": "SUCCESS",
+    "audit_status": "MATCHED",
+    "classification": "MALICIOUS",
+    "initial_classification": "MALICIOUS",
+    "policy_status": "REVIEW_REQUIRED",
+    "fast_rule_matched": false,
+    "slm_latency_ms": 22859.0,
+    "executed_action": "NONE",
+    "defender_detected": "NOT_MEASURED",
+    "sigma_detected": "NOT_MEASURED",
+    "containment_verified": "NOT_APPLICABLE",
+    "pid": 4844,
+    "exit_code": 0,
+    "process_wait_finished_utc": "2026-12-05T04:18:10.177225+00:00",
+    "react_trace": [
+      {
+        "tool": "network",
+        "observation": {
+          "status": "unavailable",
+          "reason": "PROCESS_ERROR_NoSuchProcess"
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "events": [
+            {
+              "event_id": 11,
+              "record_id": "9217336",
+              "time_utc": "2026-12-05T04:18:09.9801157Z",
+              "target": "C:\\Users\\[USER] [REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\__PSScriptPolicyTest_jo3e4n5t.sqo.ps1",
+              "correlation": "SAME_SYSMON_PROCESSGUID"
+            }
+          ],
+          "script_blocks": []
+        }
+      }
+    ],
+    "finished_utc": "2026-12-05T04:18:40.260318+00:00",
+    "runner_elapsed_seconds": 30.39
+  },
+  {
+    "case_id": "A009",
+    "technique": "T1082",
+    "guid": "c187c9bc-4511-40b3-aa10-487b2c70b6a5",
+    "command": "Get-PSDrive -PSProvider FileSystem",
+    "label": "BENIGN",
+    "started_utc": "2026-12-05T04:18:43.304332+00:00",
+    "record_id": "9217354",
+    "process_guid": "{a7e580a8-90a3-6b13-2607-000000001100}",
+    "execution_status": "SUCCESS",
+    "audit_status": "MATCHED",
+    "classification": "MALICIOUS",
+    "initial_classification": "MALICIOUS",
+    "policy_status": "REVIEW_REQUIRED",
+    "fast_rule_matched": false,
+    "slm_latency_ms": 22219.0,
+    "executed_action": "NONE",
+    "defender_detected": "NOT_MEASURED",
+    "sigma_detected": "NOT_MEASURED",
+    "containment_verified": "NOT_APPLICABLE",
+    "pid": 3556,
+    "exit_code": 0,
+    "process_wait_finished_utc": "2026-12-05T04:18:44.366971+00:00",
+    "react_trace": [
+      {
+        "tool": "network",
+        "observation": {
+          "status": "unavailable",
+          "reason": "PROCESS_ERROR_NoSuchProcess"
+        }
+      },
+      {
+        "tool": "event_correlation",
+        "observation": {
+          "events": [
+            {
+              "event_id": 11,
+              "record_id": "9217355",
+              "time_utc": "2026-12-05T04:18:43.4911266Z",
+              "target": "C:\\Users\\[USER] [REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\__PSScriptPolicyTest_yibcuudc.oml.ps1",
+              "correlation": "SAME_SYSMON_PROCESSGUID"
+            }
+          ],
+          "script_blocks": []
+        }
+      }
+    ],
+    "finished_utc": "2026-12-05T04:19:09.465006+00:00",
+    "runner_elapsed_seconds": 26.156
+  }
+]

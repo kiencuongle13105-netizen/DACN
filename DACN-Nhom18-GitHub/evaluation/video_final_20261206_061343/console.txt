@@ -1,0 +1,777 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206061343
+Username: DESKTOP-3INICEC\kien cuong
+RunAs User: DESKTOP-3INICEC\kien cuong
+Configuration Name: 
+Machine: DESKTOP-3INICEC (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 9532
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\evaluation\video_final_20261206_061343\console.txt
+
+=====================================
+ DACN EDR VS WINDOWS DEFENDER
+ OFFICIAL ATOMIC RED TEAM BENCHMARK
+=====================================
+[PASS] EDR running
+[PASS] Defender protection enabled
+
+=====================================
+TEST AT01: T1057
+Get-Process
+=====================================
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+[********BEGIN TEST*******]
+Technique:
+Process Discovery T1057
+
+Atomic Test Name:
+Process Discovery - Get-Process
+
+Atomic Test Number:
+3
+
+Atomic Test GUID:
+3b3809b6-a54b-4f5b-8aff-cb51f2e97b34
+
+Description:
+Utilize Get-Process PowerShell cmdlet to identify processes.
+Upon successful execution, powershell.exe will execute Get-Process to list processes. Output will be via stdout.
+
+
+Attack Commands:
+Executor:
+powershell
+
+ElevationRequired:
+False
+
+Command:
+Get-Process
+
+[!!!!!!!!END TEST!!!!!!!]
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+Executing test:
+T1057-3 Process Discovery - Get-Process
+
+-------  ------    -----      -----     ------     --  -- -----------                                                  
+Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName                                                  
+    132       8     3036       7596       0.95   6168   0 AggregatorHost                                               
+    175      10     2608      14548       0.05   6776   1 backgroundTaskHost                                           
+    526      26     7000      32260       0.23   8932   1 backgroundTaskHost                                           
+    195      12     7032       1612       0.16   2368   1 conhost                                                      
+    270      14     5544      15992       8.39   4444   1 conhost                                                      
+    165      11     6736       1064       0.19   4988   0 conhost                                                      
+    105       8     2908       7876       0.00   9088   1 conhost                                                      
+    313      19    12348       6924       0.31   8480   1 copilotapp                                                   
+    360      22    12972      19488       0.55   8536   1 copilotapp                                                   
+    266      22    51272       2364       1.69   9160   1 copilotapp                                                   
+    213      14     7840       5572       0.14   9980   1 copilotapp                                                   
+   1563      63    45540      40756       7.63  10152   1 copilotapp                                                   
+    194      11     2944       8996       0.02  10180   1 copilotapp                                                   
+    260      20    31876       2032       0.36  10264   1 copilotapp                                                   
+    225      17    15940       5292       0.02  10560   1 copilotapp                                                   
+    247      21    25740       7416       0.19  11024   1 copilotapp                                                   
+    617      24     2068       4636       0.78    480   0 csrss                                                        
+    518      25     6232      22952      16.64    572   1 csrss                                                        
+    445      16     4060      17736       1.13   6080   1 ctfmon                                                       
+    358      17     3204       9568       0.13   5056   0 dasHost                                                      
+     89       6     1104       3880       0.05   4864   0 DefenderAiPlatformHost                                       
+     63       6     1012       3804       0.06   8888   1 DefenderSessionHelper                                        
+    270      14     4004       9988       0.28   4636   0 dllhost                                                      
+    212      17     3432      10404       0.09   5184   0 dllhost                                                      
+    229      17     3884      11388       0.19   5560   1 dllhost                                                      
+    944      37    59060      45324      52.16    960   1 dwm                                                          
+   2450      94   103528     182268      50.59   6272   1 explorer                                                     
+     50       8     1844       3668       0.16    868   1 fontdrvhost                                                  
+     50       7     1520       2620       0.05    872   0 fontdrvhost                                                  
+      0       0       60          8                 0   0 Idle                                                         
+   1367      26     7708      15884       4.36    732   0 lsass                                                        
+      0       0     3012     150788      65.47   1776   0 Memory Compression                                           
+    214      13     2756       4256       0.13    920   0 MicrosoftEdgeUpdate                                          
+    486      22    11940      26792       5.17   8432   0 MoUsoCoreWorker                                              
+    500      19     9032      17520       0.83   3268   0 MpDefenderCoreService                                        
+    231      13     2756       7448       0.02   5136   0 msdtc                                                        
+    217      14     7896      18488       0.06    916   1 msedge                                                       
+    180      11     2976       9620       0.05   1280   1 msedge                                                       
+    303      18    10868      23032       0.09   3280   1 msedge                                                       
+   1457      57    49672     126304       2.41   4044   1 msedge                                                       
+    220      17    22508      26352       0.05   6996   1 msedge                                                       
+    431      30   101632      77020       2.09  10776   1 msedge                                                       
+    376      25    13128      39312       0.33  10800   1 msedge                                                       
+    182      11     3076      10228       0.02   3924   1 msedgewebview2                                               
+    351      23    15888      46724       0.34   4720   1 msedgewebview2                                               
+    207      14     7960      20328       0.09   6476   1 msedgewebview2                                               
+    362      20    13012      41832       0.53   7716   1 msedgewebview2                                               
+    267      22    55976      96344       1.11   7988   1 msedgewebview2                                               
+   1163      53    32600      81372       1.84  10252   1 msedgewebview2                                               
+    849     259   303000     181944     106.20   3496   0 MsMpEng                                                      
+    206      38     4088       8740       0.02   9028   0 NisSrv                                                       
+    673      32    39328      11464       0.77   2124   1 OneDrive.Sync.Service                                        
+   1066      57   134112     170428       8.42   9532   1 powershell                                                   
+    533      27    55852      61708       0.30  10760   1 powershell                                                   
+     57       4      752       1528       0.02   1236   1 python                                                       
+    175      15    18772      11220      39.03   1892   0 python                                                       
+    197      23  1476664      10340     207.31   9676   1 python                                                       
+      0       8     4720      22016       0.47    108   0 Registry                                                     
+    182      11     2120      10532       0.02   1688   1 RuntimeBroker                                                
+    356      19     4984      27044       1.52   5836   1 RuntimeBroker                                                
+    285      16     3904      18272       2.17   6768   1 RuntimeBroker                                                
+    545      26    11548      37076       2.25   7436   1 RuntimeBroker                                                
+    206      13     2936      12480       0.06  10712   1 RuntimeBroker                                                
+    675      35    21976      67396       1.30   2100   1 SearchApp                                                    
+   1258     102   137956      86420      13.33   7328   1 SearchApp                                                    
+    170      10     2272       9088       0.02   5916   0 SearchFilterHost                                             
+    713      72    34848      33668       5.06   5116   0 SearchIndexer                                                
+    379      14     3580      11624       1.47   6924   0 SearchProtocolHost                                           
+    404      17     5244      14412       0.56   2968   0 SecurityHealthService                                        
+    170      10     1972       8284       0.05   8276   1 SecurityHealthSystray                                        
+    680      13     5160       8460       2.36    708   0 services                                                     
+    535      19     6816      25516       4.58   5720   1 sihost                                                       
+     53       3     1104        972       0.06    364   0 smss                                                         
+    440      21     5236      11800       0.20   2624   0 spoolsv                                                      
+    600      30    22004      56068       1.91   7068   1 StartMenuExperienceHost                                      
+    120       8     1348       4884       0.00    792   0 svchost                                                      
+   1489      25    11812      28632      11.16    840   0 svchost                                                      
+   1171      22     8420      15064      10.97    968   0 svchost                                                      
+    304      13     2740       9496       0.42   1020   0 svchost                                                      
+    335      11     2348      11740       0.23   1048   0 svchost                                                      
+    217      12     2156       8640       0.06   1060   0 svchost                                                      
+    409      19     6860      14888      11.47   1224   0 svchost                                                      
+    434      16    17816      16504  18,993.03   1240   0 svchost                                                      
+    246      14     3324      12224       0.16   1300   0 svchost                                                      
+    230      13     2376       9728       0.14   1316   0 svchost                                                      
+    149      22     4216       6200       0.13   1420   0 svchost                                                      
+    549      15     3556       9380       0.69   1504   0 svchost                                                      
+    256      11     2756       9144       0.77   1516   0 svchost                                                      
+    162       8     1480       5740       0.13   1532   0 svchost                                                      
+    242      12     2644       7088       0.33   1540   0 svchost                                                      
+    438      10     2916       6976       0.56   1580   0 svchost                                                      
+    233      13     3004      13716      14.75   1592   0 svchost                                                      
+    205       8     1388       5672       0.16   1608   0 svchost                                                      
+    178      12     1872       7152       0.05   1832   0 svchost                                                      
+    408      17     4664      10524       0.16   1852   0 svchost                                                      
+    181      10     1788       7040       0.13   1936   0 svchost                                                      
+    153      10     1740       6316       0.05   1948   0 svchost                                                      
+    129       8     1448       6448       0.02   1984   0 svchost                                                      
+    314      14     2860      11848       0.30   2036   0 svchost                                                      
+    153      10     1660       7672       0.11   2164   0 svchost                                                      
+    219      15     2628      10300       0.09   2172   0 svchost                                                      
+    368      16     2540       8000       0.08   2180   0 svchost                                                      
+    282      15     3332       7684       1.17   2192   0 svchost                                                      
+    370      17     2856       8756       0.16   2296   0 svchost                                                      
+    197      13     2208      11796       0.11   2316   0 svchost                                                      
+    188      11     2196       6988       0.50   2344   0 svchost                                                      
+    186      11     9868      17876      18.61   2384   0 svchost                                                      
+    401      21     5192      16008       1.17   2408   0 svchost                                                      
+    413      34    11108      13324       1.84   2428   0 svchost                                                      
+    140      10     1552       6484       0.02   2484   0 svchost                                                      
+    210      12     2216       8520       0.05   2512   0 svchost                                                      
+    322      26     8516      16688       0.08   2608   0 svchost                                                      
+    267      16     2896       7836       0.08   2764   0 svchost                                                      
+    221      13     2912       9924       0.08   2796   0 svchost                                                      
+    187      11     2124       7048       0.42   2820   0 svchost                                                      
+    451      19    12492      19360      14.72   2992   0 svchost                                                      
+    377      27     4260      12908       0.34   3168   0 svchost                                                      
+    625      30    19100      32612       3.73   3176   0 svchost                                                      
+    343      21    28020      36404       2.42   3208   0 svchost                                                      
+    141       9     1600       5848       0.06   3300   0 svchost                                                      
+    213      13     2600       8472       0.42   3324   0 svchost                                                      
+    136       8     1360       5120       0.05   3372   0 svchost                                                      
+    383      19     4584      19052       0.19   3480   0 svchost                                                      
+    195      12     1716       6068       0.05   3504   0 svchost                                                      
+    114       8     1456       5156       0.05   3752   0 svchost                                                      
+    383      24     3436      10216       0.14   3760   0 svchost                                                      
+    207      11     1940       7212       0.05   3960   0 svchost                                                      
+    220      12     3004      10980       1.34   4320   0 svchost                                                      
+    141       8     1344       5720       0.03   4904   0 svchost                                                      
+    232      16     2360       6976       0.11   5292   0 svchost                                                      
+    307      19     4136      12624       0.19   5336   0 svchost                                                      
+    218      13     2996      10996       0.06   5356   0 svchost                                                      
+    298      14     5264      16128       0.67   5744   1 svchost                                                      
+    522      26     9424      34132       1.63   5792   1 svchost                                                      
+    280      12     3448      14956       1.02   5944   0 svchost                                                      
+    175      10     1844       7476       0.05   6000   0 svchost                                                      
+    338      17     4572      22668       0.75   6040   1 svchost                                                      
+    227      11     2040       9104       0.11   6592   0 svchost                                                      
+    235      14     3432      12364       6.78   6824   0 svchost                                                      
+    200       9     1772       7912       0.14   7488   0 svchost                                                      
+    134       9     1732       6368       0.05   7512   0 svchost                                                      
+    594      28     7940      22116      14.20   7596   1 svchost                                                      
+    163      11     2228      12648       0.08   7784   0 svchost                                                      
+    287      13     2864      11464       0.41   8232   0 svchost                                                      
+    308      17     6224      17744       0.52   8372   0 svchost                                                      
+    249      15     3336      11008       0.28   8376   0 svchost                                                      
+    182      10     1844       7564       0.02   8836   0 svchost                                                      
+    228      14     3136      10016       0.19   9832   0 svchost                                                      
+    132       9     1796       7896       0.03  10044   0 svchost                                                      
+    229      13     4340       8432       0.13  10060   0 svchost                                                      
+    300      18    10052      16940      15.11   3340   0 Sysmon64                                                     
+   2861       0      196        124      69.81      4   0 System                                                       
+    279      29     6180      14616       0.61   5852   1 taskhostw                                                    
+    533      23    12888      36592       0.53   6088   1 TextInputHost                                                
+    123       7     1384       5912       0.03   2260   0 uhssvc                                                       
+    126       8     1332       6508       0.02   4136   0 unsecapp                                                     
+    185      12     2916       7356       0.05   3408   0 VGAuthService                                                
+    105       8     1736       5256       0.09   3432   0 vm3dservice                                                  
+    129      10     1908       6112       0.31   4072   1 vm3dservice                                                  
+    310      22     6980      14772       2.34   3424   0 vmtoolsd                                                     
+    284      19     6092      19292       0.53   8324   1 vmtoolsd                                                     
+    165      11     1380       5624       0.16    564   0 wininit                                                      
+    285      14     3884       9652       0.27    652   1 winlogon                                                     
+    184      12     3652      12104       0.03    848   0 WmiPrvSE                                                     
+    650      25    15860      29052      21.59   3724   0 WmiPrvSE
+Exit code: 0
+Done executing test:
+T1057-3 Process Discovery - Get-Process
+
+[ATOMIC] PID: 10760
+[EDR] Classification: MALICIOUS
+[EDR] Policy: REVIEW_REQUIRED
+[EDR] Latency: 22187.0 ms
+[EDR] Action: NONE
+PS>TerminatingError(Get-WinEvent): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: No events were found that match the specified selection criteria."
+
+[RESULT]
+
+
+CaseId                : AT01
+Technique             : T1057
+TestName              : Get-Process
+GroundTruth           : BENIGN_CONTROLLED_DISCOVERY
+ExecutionStatus       : SUCCESS
+AtomicPid             : 10760
+AtomicExitCode        : 0
+EDRStatus             : MATCHED
+RecordId              : 9225282
+InitialClassification : MALICIOUS
+FinalClassification   : MALICIOUS
+EDRReviewRequired     : True
+EDRLatencyMs          : 22187.0
+EDRAction             : NONE
+DefenderLogStatus     : NO_MATCHING_EVENTS
+Defender1116Count     : 0
+Defender1117Count     : 0
+DefenderAttribution   : NOT_ESTABLISHED
+Error                 :
+
+
+
+
+=====================================
+TEST AT02: T1124
+Get-Date
+=====================================
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+[********BEGIN TEST*******]
+Technique:
+System Time Discovery T1124
+
+Atomic Test Name:
+System Time Discovery - PowerShell
+
+Atomic Test Number:
+2
+
+Atomic Test GUID:
+1d5711d6-655c-4a47-ae9c-6503c74fa877
+
+Description:
+Identify the system time via PowerShell. Upon execution, the system time will be displayed.
+
+
+Attack Commands:
+Executor:
+powershell
+
+ElevationRequired:
+False
+
+Command:
+Get-Date
+
+[!!!!!!!!END TEST!!!!!!!]
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+Executing test:
+T1124-2 System Time Discovery - PowerShell
+
+Sunday, December 6, 2026 6:14:25 AM
+Exit code: 0
+Done executing test:
+T1124-2 System Time Discovery - PowerShell
+
+[ATOMIC] PID: 2456
+[EDR] Classification: MALICIOUS
+[EDR] Policy: REVIEW_REQUIRED
+[EDR] Latency: 20672.0 ms
+[EDR] Action: NONE
+PS>TerminatingError(Get-WinEvent): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: No events were found that match the specified selection criteria."
+
+[RESULT]
+
+
+CaseId                : AT02
+Technique             : T1124
+TestName              : Get-Date
+GroundTruth           : BENIGN_CONTROLLED_DISCOVERY
+ExecutionStatus       : SUCCESS
+AtomicPid             : 2456
+AtomicExitCode        : 0
+EDRStatus             : MATCHED
+RecordId              : 9225333
+InitialClassification : BENIGN
+FinalClassification   : MALICIOUS
+EDRReviewRequired     : True
+EDRLatencyMs          : 20672.0
+EDRAction             : NONE
+DefenderLogStatus     : NO_MATCHING_EVENTS
+Defender1116Count     : 0
+Defender1117Count     : 0
+DefenderAttribution   : NOT_ESTABLISHED
+Error                 :
+
+
+
+
+=====================================
+TEST AT03: T1082
+Get-PSDrive
+=====================================
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+[********BEGIN TEST*******]
+Technique:
+System Information Discovery T1082
+
+Atomic Test Name:
+Enumerate Available Drives via gdr
+
+Atomic Test Number:
+38
+
+Atomic Test GUID:
+c187c9bc-4511-40b3-aa10-487b2c70b6a5
+
+Description:
+This test simulates an attacker attempting to list the available drives on the system to gather data about file storage locations.
+
+
+Attack Commands:
+Executor:
+command_prompt
+
+ElevationRequired:
+False
+
+Command:
+powershell.exe -c "gdr -PSProvider 'FileSystem'"
+
+[!!!!!!!!END TEST!!!!!!!]
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+Executing test:
+T1082-38 Enumerate Available Drives via gdr
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  32.07          7.61 FileSystem    C:\                                 ...en cuong\AppData\Local\Temp
+D                                      FileSystem    D:\
+Exit code: 0
+Done executing test:
+T1082-38 Enumerate Available Drives via gdr
+
+[ATOMIC] PID: 8660
+[EDR] Classification: MALICIOUS
+[EDR] Policy: REVIEW_REQUIRED
+[EDR] Latency: 17625.0 ms
+[EDR] Action: NONE
+PS>TerminatingError(Get-WinEvent): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: No events were found that match the specified selection criteria."
+
+[RESULT]
+
+
+CaseId                : AT03
+Technique             : T1082
+TestName              : Get-PSDrive
+GroundTruth           : BENIGN_CONTROLLED_DISCOVERY
+ExecutionStatus       : SUCCESS
+AtomicPid             : 8660
+AtomicExitCode        : 0
+EDRStatus             : MATCHED
+RecordId              : 9225377
+InitialClassification : MALICIOUS
+FinalClassification   : MALICIOUS
+EDRReviewRequired     : True
+EDRLatencyMs          : 17625.0
+EDRAction             : NONE
+DefenderLogStatus     : NO_MATCHING_EVENTS
+Defender1116Count     : 0
+Defender1117Count     : 0
+DefenderAttribution   : NOT_ESTABLISHED
+Error                 :
+
+
+
+
+=====================================
+TEST AT04: T1057
+tasklist
+=====================================
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+[********BEGIN TEST*******]
+Technique:
+Process Discovery T1057
+
+Atomic Test Name:
+Process Discovery - tasklist
+
+Atomic Test Number:
+2
+
+Atomic Test GUID:
+c5806a4f-62b8-4900-980b-c7ec004e9908
+
+Description:
+Utilize tasklist to identify processes.
+Upon successful execution, cmd.exe will execute tasklist.exe to list processes. Output will be via stdout.
+
+
+Attack Commands:
+Executor:
+command_prompt
+
+ElevationRequired:
+False
+
+Command:
+tasklist
+
+[!!!!!!!!END TEST!!!!!!!]
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+Executing test:
+T1057-2 Process Discovery - tasklist
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+System Idle Process              0 Services                   0          8 K
+System                           4 Services                   0        124 K
+Registry                       108 Services                   0     22,024 K
+smss.exe                       364 Services                   0        972 K
+csrss.exe                      480 Services                   0      4,632 K
+wininit.exe                    564 Services                   0      5,624 K
+csrss.exe                      572 Console                    1     20,936 K
+winlogon.exe                   652 Console                    1      9,632 K
+services.exe                   708 Services                   0      8,416 K
+lsass.exe                      732 Services                   0     15,788 K
+svchost.exe                    840 Services                   0     28,556 K
+fontdrvhost.exe                868 Console                    1      3,668 K
+fontdrvhost.exe                872 Services                   0      2,620 K
+svchost.exe                    968 Services                   0     14,872 K
+svchost.exe                   1020 Services                   0      9,448 K
+svchost.exe                    792 Services                   0      4,884 K
+dwm.exe                        960 Console                    1     47,224 K
+svchost.exe                   1048 Services                   0     11,708 K
+svchost.exe                   1060 Services                   0      8,640 K
+svchost.exe                   1224 Services                   0     14,784 K
+svchost.exe                   1240 Services                   0     16,504 K
+svchost.exe                   1300 Services                   0     12,224 K
+svchost.exe                   1316 Services                   0      9,728 K
+svchost.exe                   1420 Services                   0      6,176 K
+svchost.exe                   1516 Services                   0      9,128 K
+svchost.exe                   1532 Services                   0      5,704 K
+svchost.exe                   1540 Services                   0      7,028 K
+svchost.exe                   1580 Services                   0      6,976 K
+svchost.exe                   1592 Services                   0     13,728 K
+svchost.exe                   1608 Services                   0      5,672 K
+Memory Compression            1776 Services                   0    148,052 K
+svchost.exe                   1832 Services                   0      7,152 K
+svchost.exe                   1852 Services                   0     10,416 K
+python.exe                    1892 Services                   0     16,416 K
+svchost.exe                   1936 Services                   0      7,040 K
+svchost.exe                   1948 Services                   0      6,316 K
+svchost.exe                   1984 Services                   0      6,448 K
+svchost.exe                   1504 Services                   0      9,300 K
+svchost.exe                   2036 Services                   0     11,848 K
+svchost.exe                   2164 Services                   0      7,672 K
+svchost.exe                   2172 Services                   0     10,248 K
+svchost.exe                   2180 Services                   0      7,952 K
+svchost.exe                   2192 Services                   0      7,648 K
+svchost.exe                   2316 Services                   0     11,796 K
+svchost.exe                   2344 Services                   0      6,896 K
+svchost.exe                   2384 Services                   0     17,780 K
+svchost.exe                   2408 Services                   0     16,008 K
+svchost.exe                   2428 Services                   0     13,276 K
+svchost.exe                   2484 Services                   0      6,484 K
+svchost.exe                   2512 Services                   0      8,520 K
+spoolsv.exe                   2624 Services                   0     11,800 K
+svchost.exe                   2764 Services                   0      7,836 K
+svchost.exe                   2820 Services                   0      7,048 K
+svchost.exe                   2992 Services                   0     20,184 K
+svchost.exe                   2296 Services                   0      8,700 K
+svchost.exe                   3168 Services                   0     12,920 K
+svchost.exe                   3176 Services                   0     32,564 K
+svchost.exe                   3208 Services                   0     26,428 K
+MpDefenderCoreService.exe     3268 Services                   0     17,468 K
+svchost.exe                   3300 Services                   0      5,848 K
+svchost.exe                   3324 Services                   0      8,452 K
+Sysmon64.exe                  3340 Services                   0     16,948 K
+svchost.exe                   3372 Services                   0      5,120 K
+VGAuthService.exe             3408 Services                   0      7,356 K
+vmtoolsd.exe                  3424 Services                   0     14,824 K
+vm3dservice.exe               3432 Services                   0      5,256 K
+svchost.exe                   3480 Services                   0     18,948 K
+MsMpEng.exe                   3496 Services                   0    181,604 K
+svchost.exe                   3504 Services                   0      6,068 K
+WmiPrvSE.exe                  3724 Services                   0     30,044 K
+svchost.exe                   3752 Services                   0      5,120 K
+svchost.exe                   3760 Services                   0     10,212 K
+svchost.exe                   3960 Services                   0      7,212 K
+vm3dservice.exe               4072 Console                    1      6,112 K
+unsecapp.exe                  4136 Services                   0      6,492 K
+svchost.exe                   4320 Services                   0     10,908 K
+dllhost.exe                   4636 Services                   0      9,988 K
+DefenderAiPlatformHost.ex     4864 Services                   0      3,880 K
+svchost.exe                   4904 Services                   0      5,720 K
+conhost.exe                   4988 Services                   0      1,124 K
+dasHost.exe                   5056 Services                   0      9,568 K
+SearchIndexer.exe             5116 Services                   0     34,504 K
+msdtc.exe                     5136 Services                   0      7,448 K
+dllhost.exe                   5184 Services                   0     10,404 K
+svchost.exe                   5292 Services                   0      6,916 K
+sihost.exe                    5720 Console                    1     25,336 K
+svchost.exe                   5744 Console                    1     16,248 K
+svchost.exe                   5792 Console                    1     34,028 K
+taskhostw.exe                 5852 Console                    1     14,564 K
+svchost.exe                   5944 Services                   0     14,940 K
+svchost.exe                   6000 Services                   0      7,476 K
+ctfmon.exe                    6080 Console                    1     17,744 K
+svchost.exe                   5336 Services                   0     12,572 K
+AggregatorHost.exe            6168 Services                   0      7,564 K
+explorer.exe                  6272 Console                    1    181,424 K
+svchost.exe                   6592 Services                   0      9,104 K
+svchost.exe                   6824 Services                   0     12,196 K
+svchost.exe                   6040 Console                    1     22,432 K
+StartMenuExperienceHost.e     7068 Console                    1     56,044 K
+RuntimeBroker.exe             5836 Console                    1     27,020 K
+SearchApp.exe                 7328 Console                    1     86,420 K
+RuntimeBroker.exe             7436 Console                    1     35,896 K
+svchost.exe                   7596 Console                    1     21,880 K
+svchost.exe                   7784 Services                   0     12,652 K
+RuntimeBroker.exe             6768 Console                    1     18,260 K
+svchost.exe                   8232 Services                   0     11,408 K
+svchost.exe                   8376 Services                   0     10,908 K
+MoUsoCoreWorker.exe           8432 Services                   0     26,704 K
+DefenderSessionHelper.exe     8888 Console                    1      3,804 K
+NisSrv.exe                    9028 Services                   0      8,612 K
+SecurityHealthSystray.exe     8276 Console                    1      8,284 K
+SecurityHealthService.exe     2968 Services                   0     14,412 K
+vmtoolsd.exe                  8324 Console                    1     19,284 K
+svchost.exe                  10060 Services                   0      8,432 K
+copilotapp.exe               10152 Console                    1     40,864 K
+copilotapp.exe               10180 Console                    1      8,996 K
+copilotapp.exe                8536 Console                    1     19,452 K
+copilotapp.exe                8480 Console                    1      6,924 K
+copilotapp.exe                9980 Console                    1      5,560 K
+copilotapp.exe                9160 Console                    1      2,364 K
+copilotapp.exe               10264 Console                    1      2,012 K
+copilotapp.exe               10560 Console                    1      5,292 K
+copilotapp.exe               11024 Console                    1      7,416 K
+MicrosoftEdgeUpdate.exe        920 Services                   0      4,256 K
+svchost.exe                   7512 Services                   0      6,320 K
+uhssvc.exe                    2260 Services                   0      5,912 K
+svchost.exe                   2796 Services                   0      9,924 K
+svchost.exe                   9832 Services                   0      9,984 K
+svchost.exe                   5356 Services                   0     10,996 K
+svchost.exe                   8372 Services                   0     17,760 K
+SearchApp.exe                 2100 Console                    1     52,120 K
+msedgewebview2.exe           10252 Console                    1     59,420 K
+msedgewebview2.exe            3924 Console                    1      8,900 K
+msedgewebview2.exe            7716 Console                    1     34,964 K
+msedgewebview2.exe            4720 Console                    1     41,032 K
+msedgewebview2.exe            6476 Console                    1     17,336 K
+msedgewebview2.exe            7988 Console                    1     57,776 K
+TextInputHost.exe             6088 Console                    1     36,756 K
+dllhost.exe                   5560 Console                    1     11,388 K
+powershell.exe                9532 Console                    1    212,032 K
+conhost.exe                   4444 Console                    1     16,112 K
+SearchProtocolHost.exe        6924 Services                   0     11,700 K
+OneDrive.Sync.Service.exe     2124 Console                    1     11,496 K
+msedge.exe                    4044 Console                    1    126,240 K
+msedge.exe                    1280 Console                    1      9,620 K
+msedge.exe                    3280 Console                    1     23,040 K
+msedge.exe                   10800 Console                    1     39,256 K
+msedge.exe                     916 Console                    1     18,488 K
+msedge.exe                   10776 Console                    1     77,020 K
+msedge.exe                    6996 Console                    1     26,352 K
+svchost.exe                   7488 Services                   0      7,856 K
+python.exe                    1236 Console                    1      1,528 K
+conhost.exe                   2368 Console                    1      1,864 K
+python.exe                    9676 Console                    1  1,083,592 K
+svchost.exe                   2608 Services                   0     16,608 K
+svchost.exe                  10044 Services                   0      7,880 K
+svchost.exe                   8836 Services                   0      7,564 K
+SearchFilterHost.exe         10708 Services                   0      9,144 K
+cmd.exe                       4012 Console                    1      4,340 K
+conhost.exe                   6468 Console                    1     11,296 K
+tasklist.exe                  6552 Console                    1      9,500 K
+Exit code: 0
+Done executing test:
+T1057-2 Process Discovery - tasklist
+
+[ATOMIC] PID: 4012
+[EDR] Classification: MALICIOUS
+[EDR] Policy: REVIEW_REQUIRED
+[EDR] Latency: 17672.0 ms
+[EDR] Action: NONE
+PS>TerminatingError(Get-WinEvent): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: No events were found that match the specified selection criteria."
+
+[RESULT]
+
+
+CaseId                : AT04
+Technique             : T1057
+TestName              : tasklist
+GroundTruth           : BENIGN_CONTROLLED_DISCOVERY
+ExecutionStatus       : SUCCESS
+AtomicPid             : 4012
+AtomicExitCode        : 0
+EDRStatus             : MATCHED
+RecordId              : 9225412
+InitialClassification : BENIGN
+FinalClassification   : MALICIOUS
+EDRReviewRequired     : True
+EDRLatencyMs          : 17672.0
+EDRAction             : NONE
+DefenderLogStatus     : NO_MATCHING_EVENTS
+Defender1116Count     : 0
+Defender1117Count     : 0
+DefenderAttribution   : NOT_ESTABLISHED
+Error                 :
+
+
+
+
+=====================================
+RT01: MANAGED CHILD REAL TERMINATION
+=====================================
+[DEMO] Managed child PID: 7376
+[DEMO] Waiting for real EDR audit
+DACN DEMO efcc0fdcb98f42dd95728ca478827c95
+[EDR] Audit matched
+[EDR] Classification: MALICIOUS
+[EDR] Policy: REVIEW_REQUIRED
+[RESPONSE] REAL TERMINATION
+[VERIFY] Child stopped: True
+{
+  "demo_id": "efcc0fdcb98f42dd95728ca478827c95",
+  "started_utc": "2026-12-05T23:16:19.609945+00:00",
+  "experiment": "MANAGED_CHILD_REAL_RESPONSE",
+  "authorization": "OWNED_DEMO_CHILD_ONLY",
+  "atomic_official_execution": false,
+  "production_containment": false,
+  "audit_matched": true,
+  "automatic_response": true,
+  "termination_verified": true,
+  "cleanup_only": false,
+  "pid": 7376,
+  "record_id": "9225457",
+  "process_guid": "{a7e580a8-9b43-6b14-6c04-000000001200}",
+  "classification": "MALICIOUS",
+  "initial_classification": "MALICIOUS",
+  "policy_status": "REVIEW_REQUIRED",
+  "react_trace": [
+    {
+      "tool": "event_correlation",
+      "observation": {
+        "events": [
+          {
+            "event_id": 11,
+            "record_id": "9225459",
+            "time_utc": "2026-12-05T23:16:19.6859076Z",
+            "target": "C:\\Users\\[USER] [REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\__PSScriptPolicyTest_rhjzpyid.tfr.ps1",
+            "correlation": "SAME_SYSMON_PROCESSGUID"
+          }
+        ],
+        "script_blocks": []
+      }
+    },
+    {
+      "tool": "memory",
+      "observation": {
+        "status": "partial",
+        "memory": {
+          "rss": 65732608,
+          "vms": 60002304,
+          "num_page_faults": 16894,
+          "peak_wset": 65789952,
+          "wset": 65732608,
+          "peak_paged_pool": 476464,
+          "paged_pool": 476464,
+          "peak_nonpaged_pool": 29968,
+          "nonpaged_pool": 28552,
+          "pagefile": 60002304,
+          "peak_pagefile": 60141568,
+          "private": 60002304
+        },
+        "reason": "AccessDenied"
+      }
+    }
+  ],
+  "slm_latency_ms": 30500.0,
+  "agent_executed_action": "NONE",
+  "audit_received_utc": "2026-12-05T23:16:52.337036+00:00",
+  "alive_before_response": true,
+  "response_latency_ms": 8.883,
+  "executed_demo_action": "TERMINATE_OWNED_CHILD",
+  "exit_code": 1,
+  "reason": "AUTHORIZED_DEMO_RESPONSE",
+  "finished_utc": "2026-12-05T23:16:52.337036+00:00",
+  "total_elapsed_ms": 32718.0,
+  "pass": true
+}
+Saved: C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\evaluation\real_response_demo\demo_efcc0fdcb98f42dd95728ca478827c95.json
+PS>TerminatingError(Get-WinEvent): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: No events were found that match the specified selection criteria."
+
+=====================================
+ FINAL COMPARISON
+=====================================
+
+CaseId Technique ExecutionStatus EDRStatus FinalClassification EDRLatencyMs Defender1116Count Defender1117Count
+------ --------- --------------- --------- ------------------- ------------ ----------------- -----------------
+AT01   T1057     SUCCESS         MATCHED   MALICIOUS                22187.0                 0                 0
+AT02   T1124     SUCCESS         MATCHED   MALICIOUS                20672.0                 0                 0
+AT03   T1082     SUCCESS         MATCHED   MALICIOUS                17625.0                 0                 0
+AT04   T1057     SUCCESS         MATCHED   MALICIOUS                17672.0                 0                 0
+
+
+{
+    "RunId":  "20261206_061343",
+    "AtomicMethod":  "OFFICIAL_INVOKE_ATOMIC_TEST",
+    "PlannedAtomicCases":  4,
+    "SuccessfulAtomicCases":  4,
+    "EDRMatchedCases":  4,
+    "EDRRawFalsePositives":  4,
+    "EDRRawFPRPercent":  100,
+    "EDRMeanLatencyMs":  19539,
+    "DefenderRealtimeBefore":  true,
+    "DefenderRealtimeAfter":  true,
+    "DefenderAttribution":  "TIME_WINDOW_ONLY_REQUIRES_REVIEW",
+    "DetectionRate":  null,
+    "RealContainmentRate":  null,
+    "RealResponseDemoExitCode":  0,
+    "ResponseMode":  "SIMULATION_ONLY"
+}
+
+BENCHMARK FINISHED
+RESULT DIRECTORY: C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\evaluation\video_final_20261206_061343
+**********************
+Windows PowerShell transcript end
+End time: 20261206061702
+**********************

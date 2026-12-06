@@ -1,0 +1,247 @@
+{
+  "dataset_sha256": "757b73a62d2fe978f989679b9479ea014c857487d2f0472cd380d2a6eee97ced",
+  "seed": 3407,
+  "excluded_previous_groups": 40,
+  "lora_scale": 0.25,
+  "total_samples": 34,
+  "cases": [
+    {
+      "fingerprint": "2eac7c42d2cffd6b08940af4260604c7e21f1345745a820586cf2a850aaadd87",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:47befcb4a0a143ee08cb",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "f5fc185596cae9902305d6b940a00b0f68e901ad0331e3a02050870e816ffeac",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:d6bf445505b27412d4fd",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "bb462584ee4e0f98dd4a24c4a6ed321b881b837e64bdd2530cd2a2b31ac217a2",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:d1470789ebac3d8e308f",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "c05ff88b9ace3a1250cd9a221d43c840994014411c2c34369de933f64414a28d",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:a1b98386f1d5530304f9",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "bcbf4af565f3cee306de30dbf6f08ccc05eb51ec7101943a09b3b9063f4916d6",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:d39d815ee5f2d6257631",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "19a38c848618bc095d50887523a203cf374846bffe348983ccd55dd825ad39bd",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:b99c2213213bf6fa9a82",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "ccbeb4d12dd3e312ee819f495b25cd0bd8f610a0795684ff8783795e9590bce5",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:e1f8ec549b3a04e0f50c",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "c53b7f814d4e909fd6910db0e4330c16450287f7989545c4462ebccbd0d35085",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:36c028eca8cfc88cc3a1",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "9de5c5cb163c38fa15875057750aff2505e3b0e8368af3e3777e8e8d96852fa3",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:6b0f0fe9c6922c96c1b4",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "cdf6c392dd890946fa459a380a9869d5358fa8507a192ec75c421ec359a83995",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:77efe58934653ab615cd",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "de919a16ce8d9fe340c2160231c880aa7ed24152fc5f65489c656e404c57f43e",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:e6a9f0152cb2dec5d97e",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "3ec468f7316b169f8f91e30d99c3f2b8795c66a7f7157c02cb2b243ff66806cc",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:2e9670bc789b3cbe0f4a",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "837ae21ff2f1f2134a56501a7e0a988be5883df11271488f8a6db031333f04f2",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:901f98e6f17d320677c0",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "e2e46ea7ff466784f00b045a33e13b27797e801be755f2dcc9b037a59c1115dd",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:6417c14989a4e8231ac8",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "bfe052cd5d274bef1109ce1affcc5e9f1825b23e40ab59150604eacabc6ee27a",
+      "source": "wasp_process_snapshots",
+      "group_key": "wasp:pair:5d1de752d769f5ba5ba8",
+      "truth": "MALICIOUS",
+      "granularity": "sample"
+    },
+    {
+      "fingerprint": "4335f6a2b3a951dd42920f7a4dc70122ec78d914136ac35e0967806b8b2e902d",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:ca1a55f498bf4f021ac4",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "42bcd907ed3c953beef6efeb89835b996b0a6ad85da6bc1f9014a2baaa701fd4",
+      "source": "wasp_process_snapshots",
+      "group_key": "wasp:baseline_run:d4069aa53e9e28e9d23a",
+      "truth": "BENIGN",
+      "granularity": "sample"
+    },
+    {
+      "fingerprint": "7d362406c49813d0668dc4870b4644d14498e90a74c56e2e8b97af7c9091113a",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:d8979d671c1fd620ad5c",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "06dfbcbb35a8cbc4ba4a4529f92cf4e9fdf3f2075e6b2f84d53abd97140b2dae",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:20f779b47642b9071025",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "562d98e109c2477c58058c1ba3d5ef609468d79d4f9fd8bd21cd94547c132f4d",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:2c665d3dba9ab364f68d",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "aeafc8e7bf43ed15131c84e189753965563852f64dd5ae51487be3b445b5e53f",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:940bc328d4b3bfb25c2b",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "584f7b86408591e69252dd9f27d5bbe530b4c9e641c27c9788e75ebc661f0c19",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:f0e812cb92600740e9cd",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "d5fc3141e7d371178265a15cdf6ab9dc1fe54696fdf6d4fa245a8948e700f460",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:c8443f088f5102380dab",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "bf031a55cc51abc82f11028e5112a4cb785ae42c16d7f8e7e2757a64f2235893",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:d547ab4227521db2272b",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "c9ae081eee19e9694b9e140a069deb8f5db30d675ea68a007d5737cf247520c9",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:eea1046cf2c33a7da62f",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "8a186771af404f21db4f4c305f31de603f420db16f4b3355993b0f4cc823aa7b",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:777a41f59d23ea764698",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "a0c10abdd5f0e36bcc30c50b9fc5e558d14ef3feb45bc1795a108621e5a971a6",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:22c422fc4466fbfb1d07",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "575c5db057165dd4836714a48f6306bdc24e964e3c306ee4920f7c4b7773497d",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:e06d5afb4d3ca4eacca0",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "045b7f03ffa8ee929206c962197815f719b8442ee89a989a9eb881a5fc1b9cc4",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:a7f8334731d12660e3bd",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "22555ae65221f556eed25c55799c7aa6fa447276f934ca04c120af4d4abc3089",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:556c6dbb7e7fe09ab103",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "6c628dc798c4e6d55bc626f6529ba1e721dad9782409097f08cf600ea944fd90",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:fe11ad1efdb9399c024c",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "26e94342577b7abb7186b8804d7a5c7a3ab948eb5c6e148394477ebbdb8ce9b3",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:7627482251ce7cbd9e14",
+      "truth": "BENIGN",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "ac0a11a616c74d668e91ac3a82944f91c7c64724ffcf865bf3e201cb699bb3ce",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:624ef664ea8b9f8cf364",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    },
+    {
+      "fingerprint": "8540d397e6d8a6d5f0be6a39fa781852ddf3d84ed8ab5e0e0ab4e8e523e1069a",
+      "source": "winlolbin_gt",
+      "group_key": "winlolbin:7daa79485dddf4be4378",
+      "truth": "MALICIOUS",
+      "granularity": "process"
+    }
+  ]
+}

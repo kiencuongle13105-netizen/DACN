@@ -1,0 +1,24 @@
+﻿[
+    {
+        "Name":  "Invoke-AtomicRedTeam",
+        "Version":  {
+                        "Major":  2,
+                        "Minor":  3,
+                        "Build":  0,
+                        "Revision":  -1,
+                        "MajorRevision":  -1,
+                        "MinorRevision":  -1
+                    }
+    },
+    {
+        "Name":  "powershell-yaml",
+        "Version":  {
+                        "Major":  0,
+                        "Minor":  4,
+                        "Build":  12,
+                        "Revision":  -1,
+                        "MajorRevision":  -1,
+                        "MinorRevision":  -1
+                    }
+    }
+]

@@ -1,0 +1,17 @@
+﻿{
+    "RunId":  "20261206_063142",
+    "AtomicMethod":  "OFFICIAL_INVOKE_ATOMIC_TEST",
+    "PlannedAtomicCases":  4,
+    "SuccessfulAtomicCases":  4,
+    "EDRMatchedCases":  4,
+    "EDRRawFalsePositives":  4,
+    "EDRRawFPRPercent":  100,
+    "EDRMeanLatencyMs":  19992.25,
+    "DefenderRealtimeBefore":  true,
+    "DefenderRealtimeAfter":  true,
+    "DefenderAttribution":  "TIME_WINDOW_ONLY_REQUIRES_REVIEW",
+    "DetectionRate":  null,
+    "RealContainmentRate":  null,
+    "RealResponseDemoExitCode":  0,
+    "ResponseMode":  "SIMULATION_ONLY"
+}

@@ -1,0 +1,1502 @@
+﻿{
+    "CimClass":  {
+                     "CimSuperClassName":  "BaseStatus",
+                     "CimSuperClass":  {
+                                           "CimSuperClassName":  null,
+                                           "CimSuperClass":  null,
+                                           "CimClassProperties":  [
+
+                                                                  ],
+                                           "CimClassQualifiers":  [
+                                                                      {
+                                                                          "Name":  "locale",
+                                                                          "Value":  1033,
+                                                                          "CimType":  7,
+                                                                          "Flags":  "EnableOverride, Restricted"
+                                                                      }
+                                                                  ],
+                                           "CimClassMethods":  [
+
+                                                               ],
+                                           "CimSystemProperties":  {
+                                                                       "Namespace":  "ROOT/Microsoft/Windows/Defender",
+                                                                       "ServerName":  "DESKTOP-3INICEC",
+                                                                       "ClassName":  "BaseStatus",
+                                                                       "Path":  null
+                                                                   }
+                                       },
+                     "CimClassProperties":  [
+                                                {
+                                                    "Name":  "AMEngineVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AMProductVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AMRunningMode",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AMServiceEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AMServiceVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntispywareEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntispywareSignatureAge",
+                                                    "Value":  0,
+                                                    "CimType":  6,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntispywareSignatureLastUpdated",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntispywareSignatureVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property",
+                                                    "Qualifiers":  [
+
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntivirusEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntivirusSignatureAge",
+                                                    "Value":  0,
+                                                    "CimType":  6,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntivirusSignatureLastUpdated",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "AntivirusSignatureVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "BehaviorMonitorEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "ComputerID",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, Key, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "key",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "DisableOverride, ToSubclass"
+                                                                       },
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "ComputerState",
+                                                    "Value":  0,
+                                                    "CimType":  6,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "BitMap",
+                                                                           "Value":  [
+                                                                                         "0",
+                                                                                         "1",
+                                                                                         "2",
+                                                                                         "4",
+                                                                                         "8",
+                                                                                         "16"
+                                                                                     ],
+                                                                           "CimType":  30,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       },
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "ConfigurationProtection",
+                                                    "Value":  0,
+                                                    "CimType":  2,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "DefenderSignaturesOutOfDate",
+                                                    "Value":  null,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "DeviceControlDefaultEnforcement",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "DeviceControlPoliciesLastUpdated",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "DeviceControlState",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "FullScanAge",
+                                                    "Value":  0,
+                                                    "CimType":  6,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "FullScanEndTime",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "FullScanOverdue",
+                                                    "Value":  null,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "FullScanRequired",
+                                                    "Value":  null,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "FullScanSignatureVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "FullScanStartTime",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "InitializationProgress",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "IoavProtectionEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "IsTamperProtected",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "IsVirtualMachine",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "LastFullScanSource",
+                                                    "Value":  0,
+                                                    "CimType":  2,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       },
+                                                                       {
+                                                                           "Name":  "ValueMap",
+                                                                           "Value":  [
+                                                                                         "0",
+                                                                                         "1",
+                                                                                         "2",
+                                                                                         "3",
+                                                                                         "4"
+                                                                                     ],
+                                                                           "CimType":  30,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "LastQuickScanSource",
+                                                    "Value":  0,
+                                                    "CimType":  2,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       },
+                                                                       {
+                                                                           "Name":  "ValueMap",
+                                                                           "Value":  [
+                                                                                         "0",
+                                                                                         "1",
+                                                                                         "2",
+                                                                                         "3",
+                                                                                         "4"
+                                                                                     ],
+                                                                           "CimType":  30,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "NISEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "NISEngineVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "NISSignatureAge",
+                                                    "Value":  0,
+                                                    "CimType":  6,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "NISSignatureLastUpdated",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "NISSignatureVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property",
+                                                    "Qualifiers":  [
+
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "OnAccessProtectionEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "ProductStatus",
+                                                    "Value":  0,
+                                                    "CimType":  6,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "BitMap",
+                                                                           "Value":  [
+                                                                                         "0",
+                                                                                         "1",
+                                                                                         "2",
+                                                                                         "4",
+                                                                                         "8",
+                                                                                         "16",
+                                                                                         "32",
+                                                                                         "64",
+                                                                                         "128",
+                                                                                         "256",
+                                                                                         "512",
+                                                                                         "1024",
+                                                                                         "2048",
+                                                                                         "4096",
+                                                                                         "8192",
+                                                                                         "16384",
+                                                                                         "32768",
+                                                                                         "65536",
+                                                                                         "131072",
+                                                                                         "262144",
+                                                                                         "524288",
+                                                                                         "1048576",
+                                                                                         "2097152",
+                                                                                         "4194304",
+                                                                                         "8388608",
+                                                                                         "16777216"
+                                                                                     ],
+                                                                           "CimType":  30,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       },
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "QuickScanAge",
+                                                    "Value":  0,
+                                                    "CimType":  6,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "QuickScanEndTime",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "QuickScanOverdue",
+                                                    "Value":  null,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "QuickScanSignatureVersion",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "QuickScanStartTime",
+                                                    "Value":  null,
+                                                    "CimType":  13,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "RealTimeProtectionEnabled",
+                                                    "Value":  false,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "RealTimeScanDirection",
+                                                    "Value":  0,
+                                                    "CimType":  2,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       },
+                                                                       {
+                                                                           "Name":  "ValueMap",
+                                                                           "Value":  [
+                                                                                         "0",
+                                                                                         "1",
+                                                                                         "2"
+                                                                                     ],
+                                                                           "CimType":  30,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "RebootRequired",
+                                                    "Value":  null,
+                                                    "CimType":  1,
+                                                    "Flags":  "Property, ReadOnly, NullValue",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "SmartAppControlExpiration",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "SmartAppControlState",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TamperProtectionSource",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingDailyMaxQuota",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingDailyQuotaLeft",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingEndTime",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingExpirationLeft",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingMode",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingModeSource",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingQuotaResetTime",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                },
+                                                {
+                                                    "Name":  "TroubleShootingStartTime",
+                                                    "Value":  "",
+                                                    "CimType":  14,
+                                                    "Flags":  "Property, ReadOnly",
+                                                    "Qualifiers":  [
+                                                                       {
+                                                                           "Name":  "read",
+                                                                           "Value":  true,
+                                                                           "CimType":  1,
+                                                                           "Flags":  "EnableOverride, ToSubclass"
+                                                                       }
+                                                                   ],
+                                                    "ReferenceClassName":  null
+                                                }
+                                            ],
+                     "CimClassQualifiers":  [
+                                                {
+                                                    "Name":  "dynamic",
+                                                    "Value":  true,
+                                                    "CimType":  1,
+                                                    "Flags":  "EnableOverride, ToSubclass"
+                                                },
+                                                {
+                                                    "Name":  "locale",
+                                                    "Value":  1033,
+                                                    "CimType":  7,
+                                                    "Flags":  "EnableOverride, Restricted"
+                                                },
+                                                {
+                                                    "Name":  "provider",
+                                                    "Value":  "ProtectionManagement",
+                                                    "CimType":  14,
+                                                    "Flags":  "EnableOverride, ToSubclass"
+                                                }
+                                            ],
+                     "CimClassMethods":  [
+
+                                         ],
+                     "CimSystemProperties":  {
+                                                 "Namespace":  "ROOT/Microsoft/Windows/Defender",
+                                                 "ServerName":  "DESKTOP-3INICEC",
+                                                 "ClassName":  "MSFT_MpComputerStatus",
+                                                 "Path":  null
+                                             }
+                 },
+    "CimInstanceProperties":  [
+                                  {
+                                      "Name":  "AMEngineVersion",
+                                      "Value":  "1.1.26100.4",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AMProductVersion",
+                                      "Value":  "4.18.26100.4",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AMRunningMode",
+                                      "Value":  "Normal",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AMServiceEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AMServiceVersion",
+                                      "Value":  "4.18.26100.4",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntispywareEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntispywareSignatureAge",
+                                      "Value":  0,
+                                      "CimType":  6,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntispywareSignatureLastUpdated",
+                                      "Value":  "\/Date(1796470782000)\/",
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntispywareSignatureVersion",
+                                      "Value":  "1.463.621.0",
+                                      "CimType":  14,
+                                      "Flags":  "Property, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntivirusEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntivirusSignatureAge",
+                                      "Value":  0,
+                                      "CimType":  6,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntivirusSignatureLastUpdated",
+                                      "Value":  "\/Date(1796470782000)\/",
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "AntivirusSignatureVersion",
+                                      "Value":  "1.463.621.0",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "BehaviorMonitorEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "ComputerID",
+                                      "Value":  "A8401270-4F8C-4669-987B-0673DB603231",
+                                      "CimType":  14,
+                                      "Flags":  "Property, Key, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "ComputerState",
+                                      "Value":  0,
+                                      "CimType":  6,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "ConfigurationProtection",
+                                      "Value":  0,
+                                      "CimType":  2,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "DefenderSignaturesOutOfDate",
+                                      "Value":  false,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "DeviceControlDefaultEnforcement",
+                                      "Value":  null,
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified, NullValue",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "DeviceControlPoliciesLastUpdated",
+                                      "Value":  "\/Date(-11644473600000)\/",
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "DeviceControlState",
+                                      "Value":  "Disabled",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "FullScanAge",
+                                      "Value":  4294967295,
+                                      "CimType":  6,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "FullScanEndTime",
+                                      "Value":  null,
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified, NullValue",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "FullScanOverdue",
+                                      "Value":  false,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "FullScanRequired",
+                                      "Value":  false,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "FullScanSignatureVersion",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "FullScanStartTime",
+                                      "Value":  null,
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified, NullValue",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "InitializationProgress",
+                                      "Value":  "ServiceStartedSuccessfully",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "IoavProtectionEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "IsTamperProtected",
+                                      "Value":  false,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "IsVirtualMachine",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "LastFullScanSource",
+                                      "Value":  0,
+                                      "CimType":  2,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "LastQuickScanSource",
+                                      "Value":  2,
+                                      "CimType":  2,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "NISEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "NISEngineVersion",
+                                      "Value":  "1.1.26100.4",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "NISSignatureAge",
+                                      "Value":  0,
+                                      "CimType":  6,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "NISSignatureLastUpdated",
+                                      "Value":  "\/Date(1796470782000)\/",
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "NISSignatureVersion",
+                                      "Value":  "1.463.621.0",
+                                      "CimType":  14,
+                                      "Flags":  "Property, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "OnAccessProtectionEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "ProductStatus",
+                                      "Value":  524288,
+                                      "CimType":  6,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "QuickScanAge",
+                                      "Value":  0,
+                                      "CimType":  6,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "QuickScanEndTime",
+                                      "Value":  "\/Date(1796443711920)\/",
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "QuickScanOverdue",
+                                      "Value":  false,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "QuickScanSignatureVersion",
+                                      "Value":  "1.463.604.0",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "QuickScanStartTime",
+                                      "Value":  "\/Date(1796443689435)\/",
+                                      "CimType":  13,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "RealTimeProtectionEnabled",
+                                      "Value":  true,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "RealTimeScanDirection",
+                                      "Value":  0,
+                                      "CimType":  2,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "RebootRequired",
+                                      "Value":  false,
+                                      "CimType":  1,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "SmartAppControlExpiration",
+                                      "Value":  null,
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified, NullValue",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "SmartAppControlState",
+                                      "Value":  "Off",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TamperProtectionSource",
+                                      "Value":  "N/A",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingDailyMaxQuota",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingDailyQuotaLeft",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingEndTime",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingExpirationLeft",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingMode",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingModeSource",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingQuotaResetTime",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  },
+                                  {
+                                      "Name":  "TroubleShootingStartTime",
+                                      "Value":  "",
+                                      "CimType":  14,
+                                      "Flags":  "Property, ReadOnly, NotModified",
+                                      "IsValueModified":  false
+                                  }
+                              ],
+    "CimSystemProperties":  {
+                                "Namespace":  "ROOT/Microsoft/Windows/Defender",
+                                "ServerName":  "DESKTOP-3INICEC",
+                                "ClassName":  "MSFT_MpComputerStatus",
+                                "Path":  null
+                            },
+    "AMEngineVersion":  "1.1.26100.4",
+    "AMProductVersion":  "4.18.26100.4",
+    "AMRunningMode":  "Normal",
+    "AMServiceEnabled":  true,
+    "AMServiceVersion":  "4.18.26100.4",
+    "AntispywareEnabled":  true,
+    "AntispywareSignatureAge":  0,
+    "AntispywareSignatureLastUpdated":  "\/Date(1796470782000)\/",
+    "AntispywareSignatureVersion":  "1.463.621.0",
+    "AntivirusEnabled":  true,
+    "AntivirusSignatureAge":  0,
+    "AntivirusSignatureLastUpdated":  "\/Date(1796470782000)\/",
+    "AntivirusSignatureVersion":  "1.463.621.0",
+    "BehaviorMonitorEnabled":  true,
+    "ComputerID":  "A8401270-4F8C-4669-987B-0673DB603231",
+    "ComputerState":  0,
+    "ConfigurationProtection":  0,
+    "DefenderSignaturesOutOfDate":  false,
+    "DeviceControlDefaultEnforcement":  null,
+    "DeviceControlPoliciesLastUpdated":  "\/Date(-11644473600000)\/",
+    "DeviceControlState":  "Disabled",
+    "FullScanAge":  4294967295,
+    "FullScanEndTime":  null,
+    "FullScanOverdue":  false,
+    "FullScanRequired":  false,
+    "FullScanSignatureVersion":  "",
+    "FullScanStartTime":  null,
+    "InitializationProgress":  "ServiceStartedSuccessfully",
+    "IoavProtectionEnabled":  true,
+    "IsTamperProtected":  false,
+    "IsVirtualMachine":  true,
+    "LastFullScanSource":  0,
+    "LastQuickScanSource":  2,
+    "NISEnabled":  true,
+    "NISEngineVersion":  "1.1.26100.4",
+    "NISSignatureAge":  0,
+    "NISSignatureLastUpdated":  "\/Date(1796470782000)\/",
+    "NISSignatureVersion":  "1.463.621.0",
+    "OnAccessProtectionEnabled":  true,
+    "ProductStatus":  524288,
+    "QuickScanAge":  0,
+    "QuickScanEndTime":  "\/Date(1796443711920)\/",
+    "QuickScanOverdue":  false,
+    "QuickScanSignatureVersion":  "1.463.604.0",
+    "QuickScanStartTime":  "\/Date(1796443689435)\/",
+    "RealTimeProtectionEnabled":  true,
+    "RealTimeScanDirection":  0,
+    "RebootRequired":  false,
+    "SmartAppControlExpiration":  null,
+    "SmartAppControlState":  "Off",
+    "TamperProtectionSource":  "N/A",
+    "TroubleShootingDailyMaxQuota":  "",
+    "TroubleShootingDailyQuotaLeft":  "",
+    "TroubleShootingEndTime":  "",
+    "TroubleShootingExpirationLeft":  "",
+    "TroubleShootingMode":  "",
+    "TroubleShootingModeSource":  "",
+    "TroubleShootingQuotaResetTime":  "",
+    "TroubleShootingStartTime":  "",
+    "PSComputerName":  null
+}

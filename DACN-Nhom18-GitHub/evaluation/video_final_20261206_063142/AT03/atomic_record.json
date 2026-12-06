@@ -1,0 +1,13 @@
+﻿{
+    "Execution Time (UTC)":  "2026-12-05T23:33:02Z",
+    "Execution Time (Local)":  "2026-12-06T06:33:02Z",
+    "Technique":  "T1082",
+    "Test Number":  "38",
+    "Test Name":  "Enumerate Available Drives via gdr",
+    "Hostname":  "DESKTOP-3INICEC",
+    "IP Address":  "192.168.76.128",
+    "Username":  "desktop-3inicec\\kien cuong",
+    "GUID":  "c187c9bc-4511-40b3-aa10-487b2c70b6a5",
+    "ProcessId":  "6388",
+    "ExitCode":  "0"
+}

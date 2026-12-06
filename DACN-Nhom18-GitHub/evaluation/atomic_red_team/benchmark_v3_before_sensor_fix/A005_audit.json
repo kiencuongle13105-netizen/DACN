@@ -1,0 +1,70 @@
+{
+  "utc": "2026-12-05T03:04:25.412669+00:00",
+  "record_id": "7171183",
+  "event_time_utc": "2026-12-05T03:03:03.5492752Z",
+  "pid": 9284,
+  "audit_phase": "SLM",
+  "process_guid": "{a7e580a8-7ee7-6b13-db05-000000001100}",
+  "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "ai_is_threat": false,
+  "classification": "MALICIOUS",
+  "initial_classification": "MALICIOUS",
+  "policy_status": "REVIEW_REQUIRED",
+  "model_version": "V3_SCALE_025",
+  "planner_errors": [],
+  "react_trace": [
+    {
+      "tool": "network",
+      "observation": {
+        "status": "unavailable",
+        "reason": "PROCESS_ERROR_NoSuchProcess"
+      }
+    },
+    {
+      "tool": "event_correlation",
+      "observation": {
+        "events": [
+          {
+            "event_id": 11,
+            "record_id": "7171230",
+            "time_utc": "2026-12-05T03:03:03.6167443Z",
+            "target": "C:\\Users\\[USER] [REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\__PSScriptPolicyTest_5jm5t0bx.c2t.ps1",
+            "correlation": "SAME_SYSMON_PROCESSGUID"
+          }
+        ],
+        "script_blocks": []
+      }
+    }
+  ],
+  "trained_recommendations": [
+    "REQUEST_POLICY_REVIEW"
+  ],
+  "ai_action": "INVESTIGATE",
+  "severity": "MEDIUM",
+  "mitre_technique": "N/A",
+  "reasoning": "Model label is advisory; no independently verified malicious verdict. Review actual observations in react_trace.",
+  "executed_action": "NONE",
+  "response_reason": "SIMULATION_ONLY",
+  "slm_policy_approved": false,
+  "response_mode": "SIMULATION_ONLY",
+  "evidence_ids": [],
+  "rule_id": "",
+  "time_to_hold_ms": null,
+  "hold_attempt_utc": null,
+  "hold_attempt_delay_ms": null,
+  "sensor_received_utc": "2026-12-05T03:03:45.543322+00:00",
+  "sensor_delivery_source": "query",
+  "event_acquired_utc": "2026-12-05T03:03:45.527698+00:00",
+  "subscription_signal_utc": null,
+  "query_started_utc": "2026-12-05T03:03:28.266042+00:00",
+  "hold_utc": null,
+  "exited_before_hold": null,
+  "kill_verified": false,
+  "slm_latency_ms": 39141.0,
+  "fast_rule_matched": false,
+  "local_fast_rule_id": "",
+  "containment_status_at_analysis": "NOT_HELD",
+  "sysmon_corrob_count": 1,
+  "powershell_4104_count": 0,
+  "evidence_fingerprint": "c934ff227700a8354df24cc1"
+}

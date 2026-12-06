@@ -1,0 +1,12 @@
+﻿
+Path                                                                                    LineNumber Line                                                                                   
+----                                                                                    ---------- ----                                                                                   
+C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\AI_Training_Week7\reports\data_audit.md              41 | `$.manifest.holdout_file_sha256` | string: 1 | 1 |                                   
+C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\AI_Training_Week7\reports\data_audit.md              55 | `$.manifest.sources.v1_corpus_holdout` | object: 1 | 1 |                             
+C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\AI_Training_Week7\reports\data_audit.md              56 | `$.manifest.sources.v1_corpus_holdout.records` | number: 1 | 1 |                     
+C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\AI_Training_Week7\reports\data_audit.md              57 | `$.manifest.sources.v1_corpus_holdout.sha256` | string: 1 | 1 |                      
+C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\AI_Training_Week7\reports\TRAINING_REPORT.md         53 | Accuracy | Not measured | Not measured |                                             
+C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\AI_Training_Week7\reports\TRAINING_REPORT.md         54 | Macro precision / recall / F1 | Not measured | Not measured |                        
+C:\Users\kien cuong\Downloads\DACN-GGUF-Q4\AI_Training_Week7\reports\TRAINING_REPORT.md         61 | Legitimate-administration accuracy (44 test examples) | Not measured | Not measured |
+
+

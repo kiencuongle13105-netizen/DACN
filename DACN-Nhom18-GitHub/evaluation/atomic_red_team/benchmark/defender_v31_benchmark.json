@@ -1,0 +1,17 @@
+﻿{
+    "Version":  "V3.1",
+    "BenchmarkCases":  3,
+    "StartTime":  "2026-12-05T11:17:40.9361050+07:00",
+    "EndTime":  "2026-12-05T11:19:09.4650060+07:00",
+    "QueryStatus":  "NO_MATCHING_EVENTS",
+    "QueryError":  null,
+    "CurrentDefenderStatus":  {
+                                  "AMServiceEnabled":  true,
+                                  "AntivirusEnabled":  true,
+                                  "RealTimeProtectionEnabled":  true
+                              },
+    "DefenderEventCount":  0,
+    "Events":  [
+
+               ]
+}

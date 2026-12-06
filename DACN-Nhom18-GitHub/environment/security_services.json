@@ -1,0 +1,12 @@
+﻿[
+    {
+        "Name":  "Sysmon64",
+        "Status":  4,
+        "StartType":  2
+    },
+    {
+        "Name":  "WinDefend",
+        "Status":  4,
+        "StartType":  2
+    }
+]

@@ -1,0 +1,53 @@
+{
+  "demo_id": "bc1d031f914142bd989c88859f2b53b4",
+  "started_utc": "2026-12-05T23:34:18.152812+00:00",
+  "experiment": "MANAGED_CHILD_REAL_RESPONSE",
+  "authorization": "OWNED_DEMO_CHILD_ONLY",
+  "atomic_official_execution": false,
+  "production_containment": false,
+  "audit_matched": true,
+  "automatic_response": true,
+  "termination_verified": true,
+  "cleanup_only": false,
+  "pid": 1180,
+  "record_id": "9225864",
+  "process_guid": "{a7e580a8-9f7a-6b14-a304-000000001200}",
+  "classification": "MALICIOUS",
+  "initial_classification": "MALICIOUS",
+  "policy_status": "REVIEW_REQUIRED",
+  "react_trace": [
+    {
+      "tool": "event_correlation",
+      "observation": {
+        "events": [
+          {
+            "event_id": 11,
+            "record_id": "9225867",
+            "time_utc": "2026-12-05T23:34:18.2110771Z",
+            "target": "C:\\Users\\[USER] [REDACTED_ACCOUNT]\\[REDACTED_ACCOUNT]\\__PSScriptPolicyTest_cvyjmvra.byz.ps1",
+            "correlation": "SAME_SYSMON_PROCESSGUID"
+          }
+        ],
+        "script_blocks": []
+      }
+    },
+    {
+      "tool": "network",
+      "observation": {
+        "status": "ok",
+        "connections": []
+      }
+    }
+  ],
+  "slm_latency_ms": 26016.0,
+  "agent_executed_action": "NONE",
+  "audit_received_utc": "2026-12-05T23:34:45.300755+00:00",
+  "alive_before_response": true,
+  "response_latency_ms": 7.725,
+  "executed_demo_action": "TERMINATE_OWNED_CHILD",
+  "exit_code": 1,
+  "reason": "AUTHORIZED_DEMO_RESPONSE",
+  "finished_utc": "2026-12-05T23:34:45.300755+00:00",
+  "total_elapsed_ms": 27140.0,
+  "pass": true
+}

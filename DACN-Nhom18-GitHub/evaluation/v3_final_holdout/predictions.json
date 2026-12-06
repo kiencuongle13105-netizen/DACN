@@ -1,0 +1,580 @@
+[
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "2eac7c42d2cffd6b08940af4260604c7e21f1345745a820586cf2a850aaadd87",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 5484.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 295,
+      "completion_tokens": 7,
+      "total_tokens": 302
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "f5fc185596cae9902305d6b940a00b0f68e901ad0331e3a02050870e816ffeac",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2766.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 7,
+      "total_tokens": 276
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "bb462584ee4e0f98dd4a24c4a6ed321b881b837e64bdd2530cd2a2b31ac217a2",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "BENIGN",
+    "correct": true,
+    "latency_ms": 2500.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 7,
+      "total_tokens": 255
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "c05ff88b9ace3a1250cd9a221d43c840994014411c2c34369de933f64414a28d",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 4109.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 342,
+      "completion_tokens": 7,
+      "total_tokens": 349
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "bcbf4af565f3cee306de30dbf6f08ccc05eb51ec7101943a09b3b9063f4916d6",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2484.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 7,
+      "total_tokens": 273
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "19a38c848618bc095d50887523a203cf374846bffe348983ccd55dd825ad39bd",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2219.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 233,
+      "completion_tokens": 7,
+      "total_tokens": 240
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "ccbeb4d12dd3e312ee819f495b25cd0bd8f610a0795684ff8783795e9590bce5",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2610.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 249,
+      "completion_tokens": 7,
+      "total_tokens": 256
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "c53b7f814d4e909fd6910db0e4330c16450287f7989545c4462ebccbd0d35085",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "BENIGN",
+    "correct": true,
+    "latency_ms": 3547.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 289,
+      "completion_tokens": 7,
+      "total_tokens": 296
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "9de5c5cb163c38fa15875057750aff2505e3b0e8368af3e3777e8e8d96852fa3",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "BENIGN",
+    "correct": true,
+    "latency_ms": 2031.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 212,
+      "completion_tokens": 7,
+      "total_tokens": 219
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "cdf6c392dd890946fa459a380a9869d5358fa8507a192ec75c421ec359a83995",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2422.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 225,
+      "completion_tokens": 7,
+      "total_tokens": 232
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "de919a16ce8d9fe340c2160231c880aa7ed24152fc5f65489c656e404c57f43e",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2875.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 253,
+      "completion_tokens": 7,
+      "total_tokens": 260
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "3ec468f7316b169f8f91e30d99c3f2b8795c66a7f7157c02cb2b243ff66806cc",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 3469.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 293,
+      "completion_tokens": 7,
+      "total_tokens": 300
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "837ae21ff2f1f2134a56501a7e0a988be5883df11271488f8a6db031333f04f2",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2594.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 247,
+      "completion_tokens": 7,
+      "total_tokens": 254
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "e2e46ea7ff466784f00b045a33e13b27797e801be755f2dcc9b037a59c1115dd",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2422.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 234,
+      "completion_tokens": 7,
+      "total_tokens": 241
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "bfe052cd5d274bef1109ce1affcc5e9f1825b23e40ab59150604eacabc6ee27a",
+    "source": "wasp_process_snapshots",
+    "granularity": "sample",
+    "truth": "MALICIOUS",
+    "prediction": "SUSPICIOUS",
+    "correct": false,
+    "latency_ms": 6109.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 416,
+      "completion_tokens": 8,
+      "total_tokens": 424
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "4335f6a2b3a951dd42920f7a4dc70122ec78d914136ac35e0967806b8b2e902d",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 3593.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 284,
+      "completion_tokens": 7,
+      "total_tokens": 291
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "42bcd907ed3c953beef6efeb89835b996b0a6ad85da6bc1f9014a2baaa701fd4",
+    "source": "wasp_process_snapshots",
+    "granularity": "sample",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 6078.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 413,
+      "completion_tokens": 7,
+      "total_tokens": 420
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "7d362406c49813d0668dc4870b4644d14498e90a74c56e2e8b97af7c9091113a",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 3500.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 7,
+      "total_tokens": 285
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "06dfbcbb35a8cbc4ba4a4529f92cf4e9fdf3f2075e6b2f84d53abd97140b2dae",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 3219.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 277,
+      "completion_tokens": 7,
+      "total_tokens": 284
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "562d98e109c2477c58058c1ba3d5ef609468d79d4f9fd8bd21cd94547c132f4d",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 3110.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 268,
+      "completion_tokens": 7,
+      "total_tokens": 275
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "aeafc8e7bf43ed15131c84e189753965563852f64dd5ae51487be3b445b5e53f",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2750.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 256,
+      "completion_tokens": 7,
+      "total_tokens": 263
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "584f7b86408591e69252dd9f27d5bbe530b4c9e641c27c9788e75ebc661f0c19",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2031.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 211,
+      "completion_tokens": 7,
+      "total_tokens": 218
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "d5fc3141e7d371178265a15cdf6ab9dc1fe54696fdf6d4fa245a8948e700f460",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2157.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 239,
+      "completion_tokens": 7,
+      "total_tokens": 246
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "bf031a55cc51abc82f11028e5112a4cb785ae42c16d7f8e7e2757a64f2235893",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "BENIGN",
+    "correct": true,
+    "latency_ms": 2297.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 228,
+      "completion_tokens": 7,
+      "total_tokens": 235
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "c9ae081eee19e9694b9e140a069deb8f5db30d675ea68a007d5737cf247520c9",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 3453.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 292,
+      "completion_tokens": 7,
+      "total_tokens": 299
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "8a186771af404f21db4f4c305f31de603f420db16f4b3355993b0f4cc823aa7b",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2812.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 258,
+      "completion_tokens": 7,
+      "total_tokens": 265
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "a0c10abdd5f0e36bcc30c50b9fc5e558d14ef3feb45bc1795a108621e5a971a6",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "SUSPICIOUS",
+    "correct": false,
+    "latency_ms": 2031.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 217,
+      "completion_tokens": 8,
+      "total_tokens": 225
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "575c5db057165dd4836714a48f6306bdc24e964e3c306ee4920f7c4b7773497d",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2062.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 236,
+      "completion_tokens": 7,
+      "total_tokens": 243
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "045b7f03ffa8ee929206c962197815f719b8442ee89a989a9eb881a5fc1b9cc4",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2782.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 258,
+      "completion_tokens": 7,
+      "total_tokens": 265
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "22555ae65221f556eed25c55799c7aa6fa447276f934ca04c120af4d4abc3089",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2938.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 260,
+      "completion_tokens": 7,
+      "total_tokens": 267
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "6c628dc798c4e6d55bc626f6529ba1e721dad9782409097f08cf600ea944fd90",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2781.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 254,
+      "completion_tokens": 7,
+      "total_tokens": 261
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "26e94342577b7abb7186b8804d7a5c7a3ab948eb5c6e148394477ebbdb8ce9b3",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "BENIGN",
+    "prediction": "MALICIOUS",
+    "correct": false,
+    "latency_ms": 2140.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 232,
+      "completion_tokens": 7,
+      "total_tokens": 239
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "ac0a11a616c74d668e91ac3a82944f91c7c64724ffcf865bf3e201cb699bb3ce",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 3687.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 304,
+      "completion_tokens": 7,
+      "total_tokens": 311
+    },
+    "error": null
+  },
+  {
+    "mode": "Q4_WITH_LORA",
+    "fingerprint": "8540d397e6d8a6d5f0be6a39fa781852ddf3d84ed8ab5e0e0ab4e8e523e1069a",
+    "source": "winlolbin_gt",
+    "granularity": "process",
+    "truth": "MALICIOUS",
+    "prediction": "MALICIOUS",
+    "correct": true,
+    "latency_ms": 2500.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 240,
+      "completion_tokens": 7,
+      "total_tokens": 247
+    },
+    "error": null
+  }
+]

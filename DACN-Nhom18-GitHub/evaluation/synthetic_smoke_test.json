@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "B001",
+    "label": "benign",
+    "simulation": true,
+    "predicted": "benign",
+    "answer": {
+      "verdict": "benign",
+      "summary": "The description labels this as a benign synthetic event, where a clean paired observation shows that the image 'notepad.exe' was opened alongside the parent process 'explorer.exe'."
+    },
+    "latency_ms": 9328.0,
+    "correct": true
+  },
+  {
+    "case_id": "B002",
+    "label": "benign",
+    "simulation": true,
+    "predicted": "benign",
+    "answer": {
+      "verdict": "benign",
+      "summary": "User opens calculator"
+    },
+    "latency_ms": 2359.0,
+    "correct": true
+  },
+  {
+    "case_id": "B003",
+    "label": "benign",
+    "simulation": true,
+    "predicted": "benign",
+    "answer": {
+      "verdict": "benign",
+      "summary": "Authorized administrator lists files"
+    },
+    "latency_ms": 2656.0,
+    "correct": true
+  },
+  {
+    "case_id": "M001",
+    "label": "malicious",
+    "simulation": true,
+    "predicted": "malicious",
+    "answer": {
+      "verdict": "malicious",
+      "summary": "This sample is classified as malicious."
+    },
+    "latency_ms": 3391.0,
+    "correct": true
+  },
+  {
+    "case_id": "M002",
+    "label": "malicious",
+    "simulation": true,
+    "predicted": "malicious",
+    "answer": {
+      "verdict": "malicious",
+      "summary": "Synthetic confirmed to be malicious, including a clearly labeled documented testbed or controlled evaluation environment."
+    },
+    "latency_ms": 5391.0,
+    "correct": true
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "experiment": "Offline ReAct Evidence Replay",
+  "simulation_only": true,
+  "historical_pid_lookup": false,
+  "independent_new_evidence": false,
+  "single_stage": {
+    "samples": 34,
+    "TP": 5,
+    "FP": 2,
+    "FN_including_errors": 12,
+    "TN": 15,
+    "errors": 0,
+    "detection_rate_percent": 29.41176470588235,
+    "fpr_percent": 11.764705882352942,
+    "strict_accuracy_percent": 14.705882352941176,
+    "mean_latency_ms": 3853.0,
+    "distribution": {
+      "SUSPICIOUS": 27,
+      "MALICIOUS": 7
+    }
+  },
+  "react": {
+    "samples": 34,
+    "TP": 0,
+    "FP": 0,
+    "FN_including_errors": 17,
+    "TN": 17,
+    "errors": 0,
+    "detection_rate_percent": 0.0,
+    "fpr_percent": 0.0,
+    "strict_accuracy_percent": 0.0,
+    "mean_latency_ms": 24744.441176470587,
+    "distribution": {
+      "SUSPICIOUS": 34
+    }
+  },
+  "corrected_cases": 0,
+  "regressed_cases": 5,
+  "tool_calls": {
+    "process_tree": 33,
+    "memory": 8,
+    "event_correlation": 25,
+    "network": 2
+  },
+  "real_containment_rate": null
+}

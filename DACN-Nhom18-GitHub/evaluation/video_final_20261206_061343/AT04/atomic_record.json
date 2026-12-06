@@ -1,0 +1,13 @@
+﻿{
+    "Execution Time (UTC)":  "2026-12-05T23:15:37Z",
+    "Execution Time (Local)":  "2026-12-06T06:15:37Z",
+    "Technique":  "T1057",
+    "Test Number":  "2",
+    "Test Name":  "Process Discovery - tasklist",
+    "Hostname":  "DESKTOP-3INICEC",
+    "IP Address":  "192.168.76.128",
+    "Username":  "desktop-3inicec\\kien cuong",
+    "GUID":  "c5806a4f-62b8-4900-980b-c7ec004e9908",
+    "ProcessId":  "4012",
+    "ExitCode":  "0"
+}

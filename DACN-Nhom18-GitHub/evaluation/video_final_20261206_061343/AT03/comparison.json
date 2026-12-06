@@ -1,0 +1,21 @@
+﻿{
+    "CaseId":  "AT03",
+    "Technique":  "T1082",
+    "TestName":  "Get-PSDrive",
+    "GroundTruth":  "BENIGN_CONTROLLED_DISCOVERY",
+    "ExecutionStatus":  "SUCCESS",
+    "AtomicPid":  "8660",
+    "AtomicExitCode":  "0",
+    "EDRStatus":  "MATCHED",
+    "RecordId":  "9225377",
+    "InitialClassification":  "MALICIOUS",
+    "FinalClassification":  "MALICIOUS",
+    "EDRReviewRequired":  true,
+    "EDRLatencyMs":  17625.0,
+    "EDRAction":  "NONE",
+    "DefenderLogStatus":  "NO_MATCHING_EVENTS",
+    "Defender1116Count":  0,
+    "Defender1117Count":  0,
+    "DefenderAttribution":  "NOT_ESTABLISHED",
+    "Error":  null
+}

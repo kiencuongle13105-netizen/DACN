@@ -1,0 +1,16 @@
+{
+  "experiment": "Atomic V3.1 offline single-stage comparison",
+  "simulation_only": true,
+  "sample_count": 3,
+  "single_stage_completed": 3,
+  "single_stage_errors": 0,
+  "single_stage_fp": 3,
+  "single_stage_fpr_percent": 100.0,
+  "single_stage_mean_latency_ms": 4229.0,
+  "react_fpr_percent": 100.0,
+  "react_mean_latency_ms": 22073.0,
+  "fast_rule_fp": 0,
+  "fast_rule_mean_latency_ms": 0.0,
+  "detection_rate": null,
+  "real_containment_rate": null
+}

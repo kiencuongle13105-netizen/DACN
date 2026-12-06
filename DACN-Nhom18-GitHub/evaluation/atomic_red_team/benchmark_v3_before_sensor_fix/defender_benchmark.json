@@ -1,0 +1,16 @@
+﻿{
+    "BenchmarkCases":  3,
+    "StartTime":  "2026-12-05T10:01:53.7734270+07:00",
+    "EndTime":  "2026-12-05T10:05:58.4446560+07:00",
+    "QueryStatus":  "NO_MATCHING_EVENTS",
+    "QueryError":  null,
+    "CurrentDefenderStatus":  {
+                                  "AMServiceEnabled":  true,
+                                  "AntivirusEnabled":  true,
+                                  "RealTimeProtectionEnabled":  true
+                              },
+    "DefenderEventCount":  0,
+    "Events":  [
+
+               ]
+}
