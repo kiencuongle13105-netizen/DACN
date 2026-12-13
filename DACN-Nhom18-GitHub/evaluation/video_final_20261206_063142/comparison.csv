@@ -1,5 +1,0 @@
-﻿"CaseId","Technique","TestName","GroundTruth","ExecutionStatus","AtomicPid","AtomicExitCode","EDRStatus","RecordId","InitialClassification","FinalClassification","EDRReviewRequired","EDRLatencyMs","EDRAction","DefenderLogStatus","Defender1116Count","Defender1117Count","DefenderAttribution","Error"
-"AT01","T1057","Get-Process","BENIGN_CONTROLLED_DISCOVERY","SUCCESS","2852","0","MATCHED","9225684","BENIGN","MALICIOUS","True","25094.0","NONE","NO_MATCHING_EVENTS","0","0","NOT_ESTABLISHED",
-"AT02","T1124","Get-Date","BENIGN_CONTROLLED_DISCOVERY","SUCCESS","472","0","MATCHED","9225738","BENIGN","MALICIOUS","True","20859.0","NONE","NO_MATCHING_EVENTS","0","0","NOT_ESTABLISHED",
-"AT03","T1082","Get-PSDrive","BENIGN_CONTROLLED_DISCOVERY","SUCCESS","6388","0","MATCHED","9225783","MALICIOUS","MALICIOUS","True","16844.0","NONE","NO_MATCHING_EVENTS","0","0","NOT_ESTABLISHED",
-"AT04","T1057","tasklist","BENIGN_CONTROLLED_DISCOVERY","SUCCESS","6564","0","MATCHED","9225818","BENIGN","MALICIOUS","True","17172.0","NONE","NO_MATCHING_EVENTS","0","0","NOT_ESTABLISHED",

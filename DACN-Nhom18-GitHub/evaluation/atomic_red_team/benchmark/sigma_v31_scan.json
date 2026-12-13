@@ -1,9 +1,0 @@
-﻿{
-    "InputFile":  ".\\evaluation\\atomic_red_team\\benchmark\\atomic_v31_sysmon.evtx",
-    "ScanStatus":  "SUCCESS",
-    "InputEventCount":  6,
-    "ScanDurationSeconds":  29.7576377,
-    "SigmaRulesPath":  "C:\\Users\\kien cuong\\Downloads\\DACN-GGUF-Q4\\tools\\chainsaw\\chainsaw\\sigma\\rules",
-    "MappingPath":  "C:\\Users\\kien cuong\\Downloads\\DACN-GGUF-Q4\\tools\\chainsaw\\chainsaw\\mappings\\sigma-event-logs-all.yml",
-    "OutputDirectory":  ".\\evaluation\\atomic_red_team\\benchmark\\sigma_v31_results"
-}

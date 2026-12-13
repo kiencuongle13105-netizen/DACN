@@ -1,15 +1,70 @@
+﻿# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
 .venv/
+.venv-*/
 venv/
 env/
 
+# AI models
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+models/
+checkpoints/
+
+# Raw training data and runtime artifacts
+data/
+data/raw/
+logs/
+evaluation/
+datasets/
+**/datasets/
+*.sqlite
+*.sqlite3*
+*.db
+*.jsonl
+*.evtx
+*.log
+*sysmon*.csv
+**/*decision*audit*
+
+# Local backups
+backup*/
+*.bak
+*.bak.*
+*.bak*
+*.backup
+*.tmp
+*.temp
+*~
+*.swp
+**/trainer_state.json
+
+# Secrets
 .env
 .env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+credentials.json
+secrets.json
 
-*.log
+# Archives
+*.zip
+*.7z
+*.tar
+*.gz
+*.rar
+
+# IDE
+.vscode/
+.idea/
 .pytest_cache/
 .mypy_cache/
-.vscode/

@@ -1,7 +1,0 @@
-
-Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
-----           ---------     --------- --------      ----                                               ---------------
-C                  32.06          7.62 FileSystem    C:\                                 ...uong\Downloads\DACN-GGUF-Q4
-D                                      FileSystem    D:\                                                               
-
-

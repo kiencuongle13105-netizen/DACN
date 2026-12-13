@@ -1,9 +1,0 @@
-﻿{
-    "updated_utc":  "2026-12-05T23:13:43.579521+00:00",
-    "pid":  9676,
-    "pending_events":  0,
-    "ai_backend":  "embedded",
-    "response_mode":  "SIMULATION_ONLY",
-    "sensor_mode_configured":  "subscribe",
-    "last_error":  null
-}
