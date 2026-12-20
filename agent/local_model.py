@@ -20,7 +20,7 @@ DEFAULT_LORA = (
 
 class LocalModel:
 
-    def __init__(self, base=DEFAULT_MODEL, offline=True):
+    def __init__(self, base=DEFAULT_MODEL, offline=True, *, batch=128, prefill_threads=3):
 
         self.path = (ROOT / base).resolve()
         self.lora_path = (ROOT / DEFAULT_LORA).resolve()
@@ -29,6 +29,25 @@ class LocalModel:
 
         self.lock = threading.RLock()
         self.model = None
+        self.batch = batch
+        self.prefill_threads = prefill_threads
+        self.load_count = 0
+        self.last_load_ms = None
+        self.last_usage = {}
+
+    def close(self):
+        """Release the native context and adapter once, outside any inference."""
+        with self.lock:
+            model, self.model = self.model, None
+            if model is not None:
+                model.close()
+
+    def __enter__(self):
+        self.load()
+        return self
+
+    def __exit__(self, *args):
+        self.close()
 
     def load(self):
 
@@ -48,21 +67,24 @@ class LocalModel:
 
             from llama_cpp import Llama
 
+            started = time.perf_counter()
             self.model = Llama(
                 model_path=str(self.path),
                 lora_path=str(self.lora_path),
                 lora_scale=1.0,
                 n_ctx=2048,
-                n_batch=16,
-                n_ubatch=16,
+                n_batch=self.batch,
+                n_ubatch=self.batch,
                 n_threads=2,
-                n_threads_batch=2,
+                n_threads_batch=self.prefill_threads,
                 n_gpu_layers=0,
                 use_mmap=True,
                 use_mlock=False,
                 verbose=False,
                 chat_format="chatml"
             )
+            self.load_count += 1
+            self.last_load_ms = round(1000*(time.perf_counter()-started), 3)
 
     def generate(self, messages, deadline, schema=None):
 
@@ -81,6 +103,7 @@ class LocalModel:
             if schema is not None:
                 from llama_cpp import LlamaGrammar
                 options = {"grammar": LlamaGrammar.from_json_schema(json.dumps(schema))}
+            self.last_usage = {}
             result = self.model.create_chat_completion(
                 messages=messages,
                 temperature=0,
@@ -98,6 +121,7 @@ class LocalModel:
             if time.monotonic() >= deadline:
                 raise TimeoutError("Investigation budget")
 
+            self.last_usage = dict(result.get("usage") or {})
             content = result["choices"][0]["message"]["content"]
 
             if not isinstance(content, str):

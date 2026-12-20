@@ -38,11 +38,14 @@ def high_risk_command(cleaned: str) -> bool:
     """Strict local signal; enc/obfuscation alone is not enough."""
     s = cleaned.lower()
     fetch = any(k in s for k in ("downloadstring", "downloadfile", "invoke-webrequest", "start-bitstransfer", "http://", "https://"))
-    execution = bool(re.search(r"\b(iex|invoke-expression|invoke-command)\b", s))
-    in_memory = "frombase64string" in s and (
+    encoded = "frombase64string" in s
+    if not fetch and not encoded:
+        return False
+    if fetch and re.search(r"\b(iex|invoke-expression|invoke-command)\b", s):
+        return True
+    return encoded and (
         "reflection.assembly" in s or bool(re.search(r"\b(iex|invoke-expression)\b", s))
     )
-    return (fetch and execution) or in_memory
 
 
 def meaningful_evidence(event: Dict[str, Any]) -> bool:

@@ -141,6 +141,10 @@ def _read_query(evt, query: str, creation: Dict[str, Any], now: datetime):
 
 
 def read_script_blocks(creation: Dict[str, Any], *, now=None) -> List[Dict[str, Any]]:
+    return read_script_blocks_status(creation, now=now)[0]
+
+
+def read_script_blocks_status(creation, *, now=None):
     """Use a PID-filtered EID4104 query, then bounded time-filtered fallback.
 
     Never wait for log production, poll indefinitely, or modify logging policy.
@@ -151,12 +155,12 @@ def read_script_blocks(creation: Dict[str, Any], *, now=None) -> List[Dict[str, 
         creation, {"pid": creation.get("pid"), "time_utc": created.isoformat()}, now
     ):
         LOG.info("EID4104 collection pid=%s status=INVALID_CREATION", creation.get("pid"))
-        return []
+        return [], "INVALID_CREATION"
     try:
         import win32evtlog  # type: ignore[import-not-found]
     except ImportError:
         LOG.info("EID4104 collection pid=%s status=PYWIN32_UNAVAILABLE", creation.get("pid"))
-        return []
+        return [], "UNAVAILABLE"
     pid = creation["pid"]
     # Avoid fractional timestamp XPath provider incompatibilities. Python validates
     # the time window on EVERY returned candidate even for the fallback query.
@@ -165,7 +169,7 @@ def read_script_blocks(creation: Dict[str, Any], *, now=None) -> List[Dict[str, 
     LOG.info("EID4104 query pid=%s mode=PID scanned=%s matched=%s status=%s",
              pid, scanned, len(selected), err or "OK")
     if selected:
-        return selected
+        return selected, "PARTIAL" if err else "AVAILABLE"
     # Fallback handles EvtQuery provider differences. This is intentionally capped
     # and cannot use a 4104 from another PID or a previous reused PID.
     since = (created - timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
@@ -173,4 +177,6 @@ def read_script_blocks(creation: Dict[str, Any], *, now=None) -> List[Dict[str, 
     recovered, scanned2, err2 = _read_query(win32evtlog, by_time, creation, now)
     LOG.info("EID4104 query pid=%s mode=TIME scanned=%s matched=%s status=%s",
              pid, scanned2, len(recovered), err2 or "OK")
-    return recovered
+    if recovered:
+        return recovered, "PARTIAL" if err2 else "AVAILABLE"
+    return [], "UNAVAILABLE" if err or err2 else "EMPTY"

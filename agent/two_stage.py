@@ -23,11 +23,13 @@ MAX_CLOCK_SKEW_SEC = 10
 
 def fast_rule(event: Dict[str, Any]) -> Dict[str, Any]:
     """Conservative precision-first local rule: no encoded-only or admin commands."""
-    if int(event.get('event_id', 0)) != 1:
+    if str(event.get('event_id') or '') != '1':
         return {'matched': False, 'rule_id': 'NOT_PROCESS_CREATE', 'techniques': []}
     image = ntpath.basename(str(event.get('image', '')).replace('/', '\\')).lower()
     if image not in SHELLS:
         return {'matched': False, 'rule_id': 'NOT_POWERSHELL', 'techniques': []}
+    if not isinstance(event.get("command_line"), str):
+        return {"matched": False, "rule_id": "MISSING_COMMAND", "techniques": []}
     processed = BoGiaiMaPowerShell.tien_xu_ly_su_kien(event)
     command = processed.get('cleaned_command', '')
     if high_risk_command(command):
@@ -80,10 +82,57 @@ class TwoStageController:
         self.timeout_sec = max(1., min(float(timeout_sec), 20.))
         self.process_factory = process_factory
         self.live = bool(live)
+        self._owned_lab = None
         self.clock = clock
         self.lock = threading.RLock()
         with self._db() as db:
             db.execute('CREATE TABLE IF NOT EXISTS holds (record_id INTEGER PRIMARY KEY, event_json TEXT NOT NULL, deadline_utc REAL NOT NULL, status TEXT NOT NULL)')
+
+    @classmethod
+    def for_owned_lab(cls):
+        """Create a single-use controller. No target arguments or config switch."""
+        from agent.owned_lab import OwnedLab
+        scope = OwnedLab()
+        controller = cls(scope.root / "holds.sqlite", live=False)
+        controller._owned_lab = scope
+        return controller
+
+    @property
+    def owned_lab(self):
+        return self._owned_lab
+
+    def resolve_owned_lab(self, event, audit_path):
+        """Only the original Popen handle is actionable, never a PID lookup."""
+        with self.lock:
+            scope = self._owned_lab
+            if self.live or scope is None or scope.consumed:
+                raise PermissionError("No unused lab authorization")
+            scope.consumed = True
+            scope.authorize(event, audit_path)
+            child = scope.child
+            scope.record("AUTHORIZED", actor="TwoStageController", policy="OWNED_FIXTURE_ONLY")
+            if child.poll() is not None or time.monotonic() >= scope.deadline:
+                raise PermissionError("Child exited or authorization expired")
+            started = datetime.now(timezone.utc)
+            tick = time.perf_counter_ns()
+            child.terminate()
+            code = child.wait(timeout=5)
+            elapsed_ns = time.perf_counter_ns()-tick
+            scope.record("TERMINATE_RETURNED", alive_before=True, exit_code=code,
+                         response_utc=started.isoformat(), cleanup_only=False,
+                         termination_ms=elapsed_ns/1e6 if elapsed_ns>0 else None)
+            if code != 1 or child.poll() != 1:
+                raise RuntimeError("Unattributed exit")
+            scope.verify_exit(started)
+            try:
+                scope.artifact.isolate()
+                scope.record("QUARANTINED", sha256=scope.artifact.sha)
+                scope.observe()
+                scope.artifact.rollback_test()
+                scope.verify_restore()
+            except Exception as exc:
+                scope.record("RECOVERY_REQUIRED", error=type(exc).__name__)
+                raise
 
     @contextmanager
     def _db(self):
@@ -155,7 +204,7 @@ class TwoStageController:
         except Exception as exc:
             return 'RESUME_FAILED_' + type(exc).__name__
 
-    def resolve(self, event, verdict: Dict[str, Any], *, permit_kill: bool = True):
+    def resolve(self, event, verdict: Dict[str, Any], *, permit_kill: bool = False):
         if not self.live:
             return {'executed_action': 'NONE', 'response_reason': 'SIMULATION_ONLY'}
         rid = int(event['record_id'])

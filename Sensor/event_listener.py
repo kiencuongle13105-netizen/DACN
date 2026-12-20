@@ -39,7 +39,7 @@ def parse_sysmon_event(xml_content: str) -> Dict[str, Any]:
         for el in root.findall(".//e:EventData/e:Data", NS)
         if el.attrib.get("Name")
     }
-    pid_text = fields.get("ProcessId", "0")
+    pid_text = fields.get("SourceProcessId", fields.get("ProcessId", "0"))
     timestamp = system.find("e:TimeCreated", NS)
     event_id = int(event_id_text)
     image = fields.get("Image", fields.get("SourceImage", ""))
@@ -81,6 +81,7 @@ class EventSensorAgent:
                 return max(0, value)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             LOG.warning("Cannot read Sysmon cursor %s: %s", self.state_path, exc)
+            raise RuntimeError("Unreadable Sysmon cursor, refusing a silent reset") from exc
         return None
 
     def _advance_cursor(self, record_id: int, accepted=False):
