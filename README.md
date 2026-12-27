@@ -1,64 +1,37 @@
-# DACN EDR V6.2
+Yêu cầu
+- Máy ảo Windows 10/11, Python 3.12.
+- Sysmon, Microsoft Defender và Atomic Red Team.
+- Trọng số đã huấn luyện DACN-SLM-V41-MERGED-Q5_K_M.gguf do nhóm cung cấp.
+Tải mã nguồn, giải nén hoặc clone repository. Đặt file GGUF cùng thư mục với main.py.
 
-**Nhóm 18 · Phát hiện và triệt tiêu Fileless Malware ứng dụng AI**
+Mở PowerShell tại thư mục gốc dự án:
+py -3.12 -m venv .venv-gguf
+.\.venv-gguf\Scripts\python.exe -m pip install -r requirements.txt
+Nếu đã có môi trường .venv-gguf, không cần tạo lại.
 
-DACN EDR là nguyên mẫu giám sát hành vi tiến trình trên Windows. Nhóm kết hợp luật phát hiện nhanh với mô hình ngôn ngữ nhỏ chạy cục bộ để tìm hành vi đáng ngờ, thu thập thêm bằng chứng và ghi lại căn cứ của từng quyết định.
+Đảm bảo Sysmon được bật và thu thập Event ID 1, 5, 15; Event ID 5 phải bao gồm Notepad. Trong máy ảo lab, nếu Sysmon64 đã được cài đặt và đã lưu cấu hình cũ, sử dụng cấu hình đã kiểm tra của dự án:
+& "$env:windir\Sysmon64.exe" -c .\config\sysmon_merged_eid5_notepad.xml
+Cài và chuẩn bị Atomic Red Team theo tài liệu của công cụ. Hướng dẫn bên dưới sử dụng thư mục C:\AtomicRedTeam\atomics.
 
-[Báo cáo tuần 10](BaoCaoTuan10.md) · [Chuẩn bị mô hình](docs/MODELS.md)
+Kiểm tra cấu hình EDR:
+.\.venv-gguf\Scripts\python.exe main.py --config config\agent_v41_q5.json --check
+2. Khởi chạy Agent
+Mở PowerShell Administrator tại thư mục dự án, lưu và đóng Notepad cũ, dừng Agent cũ nếu có.
+.\.venv-gguf\Scripts\python.exe main.py --config config\agent_v41_q5.json --integrated-demo --confirm-integrated-demo
+Chờ INTEGRATED_DEMO_READY. Giữ cửa sổ Agent hoạt động trong suốt ba bài kiểm thử.
+3. Chạy ba bài Atomic Red Team
+Mở PowerShell Administrator thứ hai:
+Set-ExecutionPolicy -Scope Process RemoteSigned -Force
+Import-Module powershell-yaml
+Import-Module Invoke-AtomicRedTeam
+Bài 1: Process Discovery
+Invoke-AtomicTest T1057 -TestNumbers 3 -PathToAtomicsFolder "C:\AtomicRedTeam\atomics"
+Kiểm tra nhận diện hoạt động lành tính, không xử lý nhầm tiến trình.
+Bài 2: NTFS Alternate Data Stream (ADS)
+Invoke-AtomicTest T1059.001 -TestNumbers 11 -PathToAtomicsFolder "C:\AtomicRedTeam\atomics"
+Kiểm tra khả năng nhận diện dấu hiệu ADS.
+Bài 3: WMI Execute Local Process
+Invoke-AtomicTest T1047 -TestNumbers 5 -PathToAtomicsFolder "C:\AtomicRedTeam\atomics"
+Thực hiện trong vòng 10 phút kể từ INTEGRATED_DEMO_READY. Agent điều tra và tự động đóng Notepad thử nghiệm nếu đủ điều kiện cấp quyền, không cần nhập APPROVE hay ARM_WMI.
 
-## Kiến trúc và chức năng
-
-![Kiến trúc DACN EDR V6.2 trên Windows](docs/EDR_System_Architecture.png)
-
-- **Thu thập.** Sensor đọc Sysmon qua Windows Event Log. Khi có dữ liệu, hệ thống bổ sung thông tin từ nhật ký PowerShell và đối chiếu tiến trình theo GUID, PID và thời điểm.
-- **Phát hiện.** Collector kiểm tra luật trên sự kiện tạo tiến trình, sau đó lưu sự kiện vào hàng đợi SQLite. Worker chuẩn bị dữ liệu cho mô hình nhúng.
-- **Điều tra.** ReAct có thể chọn công cụ xem cây tiến trình, thông số bộ nhớ, kết nối mạng hiện tại hoặc các sự kiện liên quan. Agent ghi nhận giới hạn truy cập và kết quả quan sát.
-- **Quyết định.** Hệ thống đánh giá bằng chứng và ghi riêng nhận định AI, quyết định chính sách và hành động. Chế độ khởi chạy mặc định là `SIMULATION_ONLY`.
-- **Phục hồi trong lab.** Controller có nhánh riêng cho tiến trình con đã đăng ký và tệp thử nghiệm do hệ thống quản lý. Nhánh này kiểm tra quyền sở hữu, xác minh kết thúc, cách ly tệp, theo dõi tái xuất hiện và kiểm tra bản phục hồi bằng SHA-256.
-
-## Mã nguồn
-
-```text
-agent/                     Pipeline, AI, ReAct, bằng chứng và controller
-Sensor/                    Event Listener và truy vấn PowerShell
-utils/                     Tiền xử lý dòng lệnh
-config/agent.json          Cấu hình mẫu dùng khi khởi chạy
-AI_Training_Week7/scripts/ Hợp đồng đầu vào, nhãn và ẩn danh dữ liệu
-docs/                      Sơ đồ hệ thống và hướng dẫn model
-main.py                    Điểm khởi chạy
-requirements.txt           Thư viện Python
-setup_gguf.ps1             Chuẩn bị môi trường
-run_gguf.ps1               Kiểm tra tệp và khởi chạy
-```
-
-## Môi trường
-
-Dùng Windows 10 x64 trên máy ảo được cấp quyền, Python 3.12 x64 và PowerShell 5.1. Máy cần có Sysmon đang ghi sự kiện và tài khoản được phép đọc kênh Microsoft-Windows-Sysmon/Operational. Dự án dùng pywin32, psutil, SQLite và llama-cpp-python trên CPU.
-
-## Cài đặt và khởi chạy
-
-Mở PowerShell tại thư mục có `main.py`. Kiểm tra phiên bản Python trước khi chạy script cài đặt. Nếu chính sách máy chặn script, liên hệ quản trị viên để sử dụng môi trường đã được phê duyệt.
-
-```powershell
-python --version
-.\setup_gguf.ps1
-.\.venv-gguf\Scripts\python.exe -B main.py --check
-```
-
-Script tạo môi trường riêng và cài các thư viện từ requirements.txt. Lệnh `--check` chỉ đọc cấu hình. Dòng `Pipeline: V5` trong kết quả là nhãn cũ của bước kiểm tra cấu hình.
-
-Làm theo [hướng dẫn cài model](docs/MODELS.md) để đặt Qwen2.5-1.5B Q4_K_M và adapter LoRA V3 vào đúng thư mục. Sau khi đối chiếu hash, kiểm tra khả năng nạp mô hình rồi chạy agent.
-
-```powershell
-.\.venv-gguf\Scripts\python.exe -B main.py --check-model
-.\run_gguf.ps1
-```
-
-Dừng bằng Ctrl+C. Tránh chạy đồng thời nhiều agent cùng theo dõi một nguồn sự kiện. Kiểm tra `data/heartbeat.json` để xem trạng thái và `data/decision_audit.jsonl` để đối chiếu quyết định. Hàng đợi nằm tại `data/pending_events.sqlite3`. Giữ các tệp vận hành trên máy được cấp quyền.
-
-## Phạm vi sử dụng
-
-- V4.1 đang được nghiên cứu. Bản vận hành giữ adapter V3. Trọng số và dữ liệu nội bộ được cung cấp riêng.
-- Công cụ bộ nhớ đọc metadata. Kết nối đã đóng hoặc sự kiện thiếu có thể làm hạn chế việc điều tra.
-- Lệnh khởi chạy thông thường chỉ hỗ trợ mô phỏng. Nhánh lab cần môi trường VMware phù hợp, Defender đang hoạt động, thư mục làm việc `evaluation/` đã chuẩn bị và bộ điều phối được cấp quyền riêng. Bộ thử không nằm trong gói mã nguồn này.
-- Nhãn AI không cấp quyền can thiệp. Bằng chứng trên hiện vật vô hại trong lab chưa xác nhận khả năng triệt tiêu malware thực tế.
+Chờ VERIFIED_EXTERNAL_LAB_ONLY để xác nhận kết quả. Nếu xuất hiện REVIEW_REQUIRED, kiểm tra nhật ký trong thư mục được hiển thị sau WMI_EVIDENCE_DIR.

@@ -62,6 +62,14 @@ def compact_event(event):
         result["corroborating_status"] = "UNAVAILABLE"
 
     blocks = event.get("powershell_4104")
+    if event.get("sysmon_metadata"):
+        result["sysmon_metadata"] = event["sysmon_metadata"][:5]
+    if event.get("script_metadata"):
+        result["script_metadata"] = [
+            {k:b[k] for k in ("role","creation","offset_ms")}
+            for b in event["script_metadata"][:5]
+        ]
+        result["eid4104_status"] = event.get("powershell_4104_status","UNAVAILABLE")
 
     if isinstance(blocks, list):
         result["script_block_count"] = len(blocks)
@@ -135,5 +143,11 @@ def compact_data(data):
             compact_observation(item)
             for item in data["observations"]
         ]
+        blocks = (data.get("event") or {}).get("script_metadata")
+        for item in result["observations"]:
+            obs = item.get("observation")
+            if (blocks and item.get("tool") == "event_correlation"
+                    and isinstance(obs, dict) and obs.get("script_blocks") == blocks):
+                item["observation"] = dict(obs, script_blocks="See event.script_metadata")
 
     return result

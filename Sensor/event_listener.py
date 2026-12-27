@@ -10,6 +10,7 @@ import json
 import logging
 import os
 import time
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone
@@ -43,7 +44,7 @@ def parse_sysmon_event(xml_content: str) -> Dict[str, Any]:
     timestamp = system.find("e:TimeCreated", NS)
     event_id = int(event_id_text)
     image = fields.get("Image", fields.get("SourceImage", ""))
-    process_guid = fields.get("SourceProcessGUID", fields.get("SourceProcessGuid", "")) if event_id == 8 else fields.get("ProcessGuid", "")
+    process_guid = fields.get("SourceProcessGUID", fields.get("SourceProcessGuid", "")) if event_id in (8,10) else fields.get("ProcessGuid", "")
     return {
         "source": f"Sysmon_EID{event_id}",
         "event_id": event_id,
@@ -65,11 +66,16 @@ def parse_sysmon_event(xml_content: str) -> Dict[str, Any]:
 class EventSensorAgent:
     SYSMON_CHANNEL = SYSMON_CHANNEL
 
-    def __init__(self, polling_interval: float = 1.0, state_path: Optional[Path] = None):
+    def __init__(self, polling_interval: float = 1.0, state_path: Optional[Path] = None, *, extended=False):
+        self.extended = extended
+        self._observed_ids = set()
+        self._initial_floor = 0
+        self.xpath = f"({EVENT_XPATH} or EventID=3 or EventID=7 or EventID=10 or EventID=15 or EventID=19 or EventID=20 or EventID=21)" if extended else EVENT_XPATH
         self.polling_interval = max(0.1, float(polling_interval))
         self.state_path = Path(state_path) if state_path is not None else DEFAULT_CURSOR_PATH
         self.last_record_id = self._read_cursor()
         self._initialized = self.last_record_id is not None
+        self._initial_floor = self.last_record_id or 0
         self._checkpoint_dirty = False
         self._checkpoint_at = time.monotonic()
         self._checkpoint_interval = 1.0
@@ -159,7 +165,7 @@ class EventSensorAgent:
                 event_log.EvtClose(handle)
 
     def _latest_record_id(self) -> Optional[int]:
-        for xml in self._iter_event_xml(f"*[System[{EVENT_XPATH}]]", reverse=True):
+        for xml in self._iter_event_xml(f"*[System[{self.xpath}]]", reverse=True):
             return int(parse_sysmon_event(xml)["record_id"])
         return None
 
@@ -191,12 +197,56 @@ class EventSensorAgent:
                          current, delivery_source, accepted,
                          event.get("event_time_utc"), acquired_utc, subscription_signal_utc,
                          event.get("sensor_received_utc"))
+        eid = event["event_id"]
+        # Additional metadata cannot enter an actionable process workflow.
+        doc = eid == 1 and basename not in SHELLS and bool(re.search(
+            r"\.(?:chm|hta|msc)(?:\b|$)", event["command_line"], re.I))
+        detached = self.extended and (eid in (19,20,21) or doc or
+                    (eid == 8 and basename not in {"powershell.exe","pwsh.exe"}))
+        if detached:
+            from agent.lineage import guid
+            ceiling = max(current, self.last_record_id or 0)
+            if current <= self._initial_floor or current in self._observed_ids or current < ceiling-512:
+                return
+            fields = event["event_data"]
+            source = guid(event.get("process_guid"))
+            target = guid(fields.get("TargetProcessGuid") or fields.get("TargetProcessGUID"))
+            event.update(observation_only=True, late=current < ceiling,
+                         process_bound=bool(source and event["pid"]>0),
+                         document_reference=doc, user="", command_line="",
+                         event_data={k:fields[k] for k in ("ParentProcessGuid","ParentProcessId",
+                                     "Operation","EventType") if k in fields})
+            if target:
+                event["event_data"]["TargetProcessGuid"] = target
+            yield event
+            self._observed_ids = {r for r in self._observed_ids if r >= ceiling-512}
+            self._observed_ids.add(current)
+            if current > (self.last_record_id or 0):
+                self._advance_cursor(current, accepted=True)
+            return
         if current <= (self.last_record_id or 0):
             trace_delivery(False)
             return
         eid = event["event_id"]
+        extra = False
+        if self.extended and eid in (3,7,10,13,15):
+            from agent.lineage import guid
+            extra = bool(guid(event["process_guid"]) and event["pid"] > 0)
+            if extra and not (eid == 13 and basename in {"powershell.exe","pwsh.exe"}):
+                # Observation only. Never retain registry contents or call stacks.
+                fields = event["event_data"]
+                if eid == 3:
+                    keep = ("DestinationIp","DestinationPort","DestinationHostname","Protocol","Initiated")
+                elif eid == 15:
+                    keep = ("TargetFilename","Hash","CreationUtcTime","Contents")
+                else:
+                    keep = ("ImageLoaded","TargetProcessGUID","TargetProcessGuid","TargetImage",
+                            "TargetProcessId","EventType","Signed")
+                event["event_data"] = {k: (fields[k][:256] if k == "Contents" else fields[k])
+                                       for k in keep if k in fields}
+                event.update(user="",command_line="",observation_only=True)
         relevant = (
-            (eid in (1, 5) and basename in SHELLS)
+            extra or (eid in (1, 5) and basename in SHELLS)
             or (eid in CORRELATION_IDS and basename in {"powershell.exe", "pwsh.exe"}
                 and bool(event["process_guid"]))
         )
@@ -210,11 +260,12 @@ class EventSensorAgent:
             newest = self._latest_record_id()
             if newest is not None:
                 self._save_cursor(newest)
+                self._initial_floor = newest
                 LOG.info("First launch: baselined Sysmon EventRecordID=%s", newest)
             self._initialized = True
             return
         last = self.last_record_id or 0
-        query = f"*[System[({EVENT_XPATH}) and (EventRecordID>{last})]]"
+        query = f"*[System[({self.xpath}) and (EventRecordID>{last})]]"
         query_started = datetime.now(timezone.utc).isoformat()
         for xml, acquired in self._iter_event_xml(query, include_acquired_at=True):
             yield from self._accept(xml, delivery_source="query",
@@ -241,7 +292,7 @@ class EventSensorAgent:
                 self.SYSMON_CHANNEL,
                 win32evtlog.EvtSubscribeToFutureEvents,
                 SignalEvent=signal,
-                Query=f"*[System[{EVENT_XPATH}]]",
+                Query=f"*[System[{self.xpath}]]",
             )
             # Catch events created between baseline and subscription setup.
             yield from self._scan()

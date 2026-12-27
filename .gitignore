@@ -5,10 +5,12 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 build/
 dist/
 *.egg-info/
-# Artifacts
+
+# Model and generated artifacts
 *.gguf
 *.safetensors
 *.pth
@@ -21,13 +23,20 @@ models/
 *.zip
 *.7z
 *.bak*
+*.backup*
 backup*/
-# Local telemetry and research data
+
+# Local telemetry, caches, and raw test data
+.cache/
 /data/
 /logs/
 /evaluation/
 /results*/
 /training_data/
+/test_data/
+/testdata/
+/raw/
+/raw_data/
 /DACN_DATASET*/
 /AI_Training_Week7/data*/
 *.db*
@@ -37,6 +46,7 @@ backup*/
 *.log
 *.csv
 *.parquet
+
 # Private configuration
 .env*
 *.key
@@ -49,3 +59,4 @@ secrets*/
 .idea/
 Thumbs.db
 .DS_Store
+/LinkDriver,md

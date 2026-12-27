@@ -1,0 +1,11 @@
+{
+  "model": "DACN-SLM-V41-MERGED-Q5_K_M",
+  "polling_interval": 0.2,
+  "sensor_mode": "subscribe",
+  "retry_seconds": 10.0,
+  "response_mode": "CONTROLLED_RESPONSE",
+  "hold_timeout_sec": 18.0,
+  "ai_timeout_sec": 120,
+  "base_model": "DACN-SLM-V41-MERGED-Q5_K_M.gguf",
+  "offline": true
+}

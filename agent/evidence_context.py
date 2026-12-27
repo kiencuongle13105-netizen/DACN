@@ -102,6 +102,8 @@ def prepare_for_slm(processed: Dict[str, Any], context: Dict[str, Any]) -> Dict[
 def audit_context(context: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "lineage": context.get("lineage", {"status": "NOT_QUERIED"}),
+        "script_metadata": context.get("script_metadata", []),
+        "sysmon_metadata": context.get("sysmon_metadata", []),
         "fast_rule_matched": context.get("fast_rule_matched", False),
         "local_fast_rule_id": context.get("local_fast_rule_id", ""),
         "containment_status_at_analysis": context.get("containment_status", "UNKNOWN"),

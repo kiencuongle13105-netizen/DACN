@@ -6,6 +6,7 @@ A dedicated watchdog resumes suspended processes on timeout or agent restart.
 from __future__ import annotations
 import json
 import ntpath
+import re
 import sqlite3
 from contextlib import contextmanager
 import threading
@@ -19,10 +20,159 @@ from utils.bo_giai_ma import BoGiaiMaPowerShell
 SHELLS = {'powershell.exe', 'pwsh.exe'}
 MAX_EVENT_DELAY_SEC = 8
 MAX_CLOCK_SKEW_SEC = 10
+SUPPORTED_RESPONSE_MODES = {
+    'CONTROLLED_RESPONSE': 'Runtime mode; no action without an explicitly confirmed registered lab session.',
+    'SIMULATION_ONLY': 'Historical offline benchmark only; not accepted in runtime configuration.',
+    'OWNED_CHILD_LAB': 'Controlled live response restricted to a pre-registered owned child handle.',
+    'GUARDED_AUTO': 'Controller-level fail-closed mode. Disabled in unattended config while SLM FPR > 5%.',
+}
+PROTECTED_PROCESS_NAMES = frozenset({
+    'system', 'smss.exe', 'csrss.exe', 'wininit.exe', 'services.exe', 'lsass.exe',
+    'winlogon.exe', 'svchost.exe', 'explorer.exe', 'dwm.exe', 'conhost.exe',
+    'msmpeng.exe', 'nissrv.exe', 'mpdefendercoreservice.exe', 'securityhealthservice.exe',
+    'sysmon.exe', 'sysmon64.exe',
+    'code.exe', 'devenv.exe', 'pycharm64.exe', 'python.exe', 'pythonw.exe',
+})
+PROTECTED_ACCOUNT_MARKERS = ('system', 'local service', 'network service', 'dwm-', 'umfd-')
+
+
+def evaluate_response_gate(
+    event: Dict[str, Any],
+    audit_row: Optional[Dict[str, Any]] = None,
+    *,
+    mode: str = 'SIMULATION_ONLY',
+    owner_pid: Optional[int] = None,
+    parent_pid: Optional[int] = None,
+    registered: bool = False,
+    policy_authorization: Optional[str] = None,
+    max_age_sec: float = 120.0,
+) -> Dict[str, Any]:
+    """Fail-closed 7-point pre-action gate before any real process termination.
+
+    SLM classification alone can never authorize termination.
+    Returns dict(allowed=bool, checks=dict, reasons=list).
+    """
+    from agent.lineage import guid as parse_guid
+    checks: Dict[str, bool] = {}
+    reasons = []
+    mode_u = str(mode or '').upper()
+
+    # 1. PID validity and protected executable guard
+    pid = event.get('pid')
+    image = ntpath.basename(str(event.get('image', '')).replace('/', '\\')).lower()
+    checks['pid_valid'] = (type(pid) is int and pid > 4 and image not in PROTECTED_PROCESS_NAMES)
+    if not checks['pid_valid']:
+        reasons.append('PROTECTED_IMAGE' if image in PROTECTED_PROCESS_NAMES else 'INVALID_PID')
+
+    # 2. ProcessGuid validity
+    ev_guid = parse_guid(event.get('process_guid'))
+    checks['process_guid_valid'] = bool(ev_guid)
+    if not checks['process_guid_valid']:
+        reasons.append('INVALID_PROCESS_GUID')
+
+    # 3. Creation timestamp validity and freshness
+    created = parse_event_time(event)
+    age_ok = False
+    if created is not None:
+        age = (datetime.now(timezone.utc) - created).total_seconds()
+        age_ok = (-MAX_CLOCK_SKEW_SEC <= age <= max_age_sec)
+    checks['creation_time_valid'] = age_ok
+    if not age_ok:
+        reasons.append('NO_OR_STALE_EVENT_TIMESTAMP')
+
+    # 4. Ownership / non-protected account (and parent owner match for lab)
+    user = str(event.get('user', '')).strip().lower()
+    account_ok = bool(user) and not any(m in user for m in PROTECTED_ACCOUNT_MARKERS)
+    if owner_pid is not None and parent_pid is not None:
+        account_ok = account_ok and (str(parent_pid) == str(owner_pid))
+    checks['ownership_valid'] = account_ok
+    if not account_ok:
+        reasons.append('PROTECTED_OR_UNOWNED_ACCOUNT')
+
+    # 5. Registered target check
+    if mode_u == 'OWNED_CHILD_LAB':
+        checks['registered_target'] = bool(registered)
+        if not registered:
+            reasons.append('TARGET_NOT_REGISTERED')
+    elif mode_u == 'GUARDED_AUTO':
+        checks['registered_target'] = image in SHELLS
+        if not checks['registered_target']:
+            reasons.append('NOT_ALLOWED_SHELL')
+    else:
+        checks['registered_target'] = False
+        reasons.append('MODE_NOT_LIVE')
+
+    # 6. Evidence Validation gate
+    row = audit_row or {}
+    ev_ok = (
+        row.get('identity_status') == 'BOUND'
+        and row.get('identity_conflict') is False
+        and row.get('fresh') is True
+        and row.get('error_status') is None
+        and (row.get('planner_errors') or []) == []
+        and (not ev_guid or parse_guid(row.get('process_guid')) == ev_guid)
+        and (type(pid) is not int or row.get('pid') == pid)
+    )
+    checks['evidence_validated'] = ev_ok
+    if not ev_ok:
+        reasons.append('EVIDENCE_VALIDATION_FAILED')
+
+    # 7. Policy Decision gate (never SLM label alone)
+    if mode_u == 'OWNED_CHILD_LAB':
+        policy_ok = (
+            row.get('policy_decision') in ('ALLOW', 'REVIEW_REQUIRED')
+            and policy_authorization == 'REGISTERED_CHILD_ONLY'
+            and row.get('executed_action') == 'NONE'
+        )
+    elif mode_u == 'GUARDED_AUTO':
+        from agent.guarded_containment import policy_approves
+        policy_ok = (
+            row.get('policy_decision') in ('SIMULATED_CONTAINMENT', 'KILL_APPROVED')
+            and policy_approves(row)
+            and policy_authorization == 'CORRELATED_GUARDED_AUTO'
+        )
+    else:
+        policy_ok = False
+    checks['policy_authorized'] = policy_ok
+    if not policy_ok:
+        reasons.append('POLICY_NOT_AUTHORIZED')
+
+    return {
+        'allowed': mode_u in ('OWNED_CHILD_LAB', 'GUARDED_AUTO') and all(checks.values()),
+        'mode': mode_u,
+        'checks': checks,
+        'reasons': reasons,
+    }
+
+
+def ads_exec_command(cleaned: str) -> bool:
+    """Generic behavioral check: PowerShell NTFS ADS access + dynamic execution.
+
+    Benign read-only ADS inspections (e.g., Get-Content -Stream Zone.Identifier)
+    without dynamic execution do not match.
+    """
+    s = (cleaned or '').lower()
+    has_stream_cmd = bool(re.search(r'\b(add-content|set-content|get-content|ac|sc|gc)\b', s))
+    has_stream_arg = bool(re.search(r'(?:^|\s)-stream(?:\s|:|$)', s))
+    has_dyn_exec = bool(re.search(r'\b(iex|invoke-expression|invoke-command)\b', s))
+    return has_stream_cmd and has_stream_arg and has_dyn_exec
 
 
 def fast_rule(event: Dict[str, Any]) -> Dict[str, Any]:
     """Conservative precision-first local rule: no encoded-only or admin commands."""
+    if event.get("observation_only"):
+        from agent.lineage import guid
+        eid = event.get("event_id")
+        fields = event.get("event_data") or {}
+        advisory = None
+        if (eid == 8 and event.get("process_bound") and guid(fields.get("TargetProcessGuid"))
+                and guid(event.get("process_guid")) != guid(fields["TargetProcessGuid"])):
+            advisory = "CROSS_PROCESS_THREAD"
+        elif eid == 21 and fields.get("Operation","").lower() == "created":
+            advisory = "SUBSCRIPTION_BINDING"
+        elif eid == 1 and event.get("document_reference") and event.get("process_bound"):
+            advisory = "DOCUMENT_CONTEXT"
+        return dict(matched=False, rule_id="OBSERVATION_ONLY", techniques=[], advisory=advisory)
     if str(event.get('event_id') or '') != '1':
         return {'matched': False, 'rule_id': 'NOT_PROCESS_CREATE', 'techniques': []}
     image = ntpath.basename(str(event.get('image', '')).replace('/', '\\')).lower()
@@ -34,6 +184,8 @@ def fast_rule(event: Dict[str, Any]) -> Dict[str, Any]:
     command = processed.get('cleaned_command', '')
     if high_risk_command(command):
         return {'matched': True, 'rule_id': 'FR-PS-INMEM-001', 'techniques': ['T1059.001'], 'reason': 'PowerShell combined fetch+execute or base64 in-memory execution'}
+    if ads_exec_command(command):
+        return {'matched': True, 'rule_id': 'FR-PS-ADS-001', 'techniques': ['T1059.001', 'T1564.004'], 'reason': 'PowerShell NTFS Alternate Data Stream access combined with dynamic execution'}
     return {'matched': False, 'rule_id': 'NO_HIGH_CONFIDENCE_SIGNAL', 'techniques': []}
 
 
@@ -57,7 +209,7 @@ def checked_process(event: Dict[str, Any], factory: Optional[Callable] = None, m
         if not user or any(x in user for x in ('system', 'local service', 'network service', 'dwm-', 'umfd-')):
             return None, 'PROTECTED_ACCOUNT'
         image = _norm(str(event.get('image', '')))
-        if ntpath.basename(image) not in SHELLS:
+        if ntpath.basename(image) in PROTECTED_PROCESS_NAMES or ntpath.basename(image) not in SHELLS:
             return None, 'NOT_POWERSHELL'
         if factory is None:
             import psutil
@@ -76,12 +228,15 @@ def checked_process(event: Dict[str, Any], factory: Optional[Callable] = None, m
 
 class TwoStageController:
     """SQLite holds persist across crashes. Operations synchronized with the watchdog."""
-    def __init__(self, database: Path, *, timeout_sec: float = 5, process_factory=None, live: bool = False, clock=time.monotonic):
+    def __init__(self, database: Path, *, timeout_sec: float = 5, process_factory=None, live: bool = False, clock=time.monotonic, controlled_mode: bool = False):
         self.database = Path(database)
         self.database.parent.mkdir(parents=True, exist_ok=True)
         self.timeout_sec = max(1., min(float(timeout_sec), 20.))
         self.process_factory = process_factory
         self.live = bool(live)
+        self.controlled_mode = bool(controlled_mode)
+        if self.controlled_mode and self.live:
+            raise PermissionError("Unattended live response is not allowed")
         self._owned_lab = None
         self.clock = clock
         self.lock = threading.RLock()
@@ -93,7 +248,7 @@ class TwoStageController:
         """Create a single-use controller. No target arguments or config switch."""
         from agent.owned_lab import OwnedLab
         scope = OwnedLab()
-        controller = cls(scope.root / "holds.sqlite", live=False)
+        controller = cls(scope.root / "holds.sqlite", live=False, controlled_mode=True)
         controller._owned_lab = scope
         return controller
 
@@ -175,6 +330,9 @@ class TwoStageController:
             existing = self._get(rid)
             if existing:
                 return {'executed_action': 'NONE', 'response_reason': 'ALREADY_SEEN', 'rule_id': matched['rule_id'], **timing}
+            if self.controlled_mode:
+                self._save(rid, event, time.time(), 'NOT_AUTHORIZED')
+                return {'executed_action': 'NONE', 'response_reason': 'NO_AUTHORIZED_TARGET', 'rule_id': matched['rule_id'], **timing}
             if not self.live:
                 self._save(rid, event, time.time(), 'SIMULATED')
                 return {'executed_action': 'SIMULATED_HOLD', 'response_reason': 'SIMULATION_ONLY', 'rule_id': matched['rule_id'], **timing}
@@ -206,7 +364,7 @@ class TwoStageController:
 
     def resolve(self, event, verdict: Dict[str, Any], *, permit_kill: bool = False):
         if not self.live:
-            return {'executed_action': 'NONE', 'response_reason': 'SIMULATION_ONLY'}
+            return {'executed_action': 'NONE', 'response_reason': 'NO_AUTHORIZED_TARGET' if getattr(self, 'controlled_mode', False) else 'SIMULATION_ONLY'}
         rid = int(event['record_id'])
         with self.lock:
             row = self._get(rid)
